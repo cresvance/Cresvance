@@ -30,11 +30,11 @@ nav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between
 .btn-ghost:hover{background:var(--ink);color:var(--cream);transform:translateY(-2px)}
 .label{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:#fff;background:var(--coral);padding:6px 14px;border-radius:50px;margin-bottom:20px}
 /* hero */
-.hero{position:relative;padding:110px 6% 100px;min-height:86vh;display:flex;align-items:center;overflow:hidden}
-.blob{position:absolute;border-radius:50%;pointer-events:none}
-.b1{width:520px;height:520px;background:var(--lime);right:-120px;top:8%;opacity:.9}
-.b2{width:260px;height:260px;background:var(--ink);right:22%;bottom:-90px}
-.b3{width:380px;height:380px;border:2px solid var(--ink);right:6%;top:2%;opacity:.15}
+.hero{position:relative;padding:90px 6% 100px;min-height:86vh;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;overflow:hidden}
+.photo{position:relative;z-index:1;aspect-ratio:4/5;max-height:640px;width:100%;justify-self:center;border-radius:999px 999px 28px 28px;overflow:hidden;background:#BFD3FF;box-shadow:14px 14px 0 var(--coral)}
+.photo img,.photo svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo-tag{position:absolute;z-index:2;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;color:var(--ink);font-weight:700;font-size:.8rem;padding:8px 16px;border-radius:50px;display:flex;gap:8px;align-items:center;white-space:nowrap;box-shadow:0 6px 20px rgba(10,14,26,.2)}
+.photo-tag i{color:var(--coral)}
 .hero-content{position:relative;z-index:1;max-width:800px}
 .pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:50px;padding:8px 16px;font-weight:700;font-size:.82rem;margin-bottom:30px}
 .pill i{color:var(--coral)}
@@ -128,7 +128,8 @@ footer{background:var(--ink);color:var(--cream);padding:90px 6% 40px}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
 .reveal.active{opacity:1;transform:none}
 @media(max-width:1000px){.nomad-head,.f-top{grid-template-columns:1fr;gap:28px}.ncards{grid-template-columns:repeat(2,1fr)}.f-right{align-items:flex-start}}
-@media(max-width:768px){.bento{grid-template-columns:1fr}.span2{grid-column:span 1}.ncards{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid rgba(255,255,255,.1)}.cta{padding:30px 26px}.hero{padding:70px 5%;min-height:auto}.b1{width:300px;height:300px;opacity:.5}.langs{margin-left:4px}.nav-links a{padding:6px 8px;font-size:.8rem}nav{padding:1rem 5%}}
+@media(max-width:1000px){.hero{grid-template-columns:1fr;gap:50px}.photo{max-width:380px}}
+@media(max-width:768px){.bento{grid-template-columns:1fr}.span2{grid-column:span 1}.ncards{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid rgba(255,255,255,.1)}.cta{padding:30px 26px}.hero{padding:70px 5%;min-height:auto}.langs{margin-left:4px}.nav-links a{padding:6px 8px;font-size:.8rem}nav{padding:1rem 5%}}
 @media(max-width:480px){.ctas .btn{width:100%;justify-content:center}}
 </style>
 </head>
@@ -151,7 +152,6 @@ footer{background:var(--ink);color:var(--cream);padding:90px 6% 40px}
 </nav>
 
 <section class="hero">
-  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <div class="hero-content">
     <div class="pill reveal"><i class="fas fa-language"></i>
       <div class="rot">
@@ -168,6 +168,28 @@ footer{background:var(--ink);color:var(--cream);padding:90px 6% 40px}
       <a href="https://calendly.com/hello-cresvance/new-meeting" target="_blank" class="btn btn-dark"><span data-translate="btn_consultation">Free Consultation</span> <i class="fas fa-arrow-right"></i></a>
       <a href="https://api.whatsapp.com/send/?phone=34602593904&text&type=phone_number&app_absent=0" target="_blank" class="btn btn-ghost"><i class="fab fa-whatsapp"></i> <span data-translate="btn_whatsapp">Chat with us</span></a>
     </div>
+  </div>
+<div class="photo reveal">
+    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#BFD3FF"/></linearGradient></defs>
+      <rect width="400" height="500" fill="url(#sk)"/>
+      <circle cx="290" cy="150" r="46" fill="#fff" opacity=".92"/>
+      <path d="M0 330 Q90 270 180 300 T400 290 V360 H0Z" fill="#8FB3FF"/>
+      <rect y="345" width="400" height="110" fill="#1D4ED8"/>
+      <g stroke="#fff" stroke-width="2" opacity=".35" fill="none"><path d="M20 370h60M120 385h80M250 372h90M60 405h70M200 415h100"/></g>
+      <path d="M0 360V300Q110 225 235 250L400 335V360Z" fill="#0A0E1A"/>
+      <rect x="70" y="250" width="170" height="32" fill="#F1F5FF"/>
+      <path d="M70 246H240" stroke="#F1F5FF" stroke-width="8" stroke-dasharray="10 8"/>
+      <rect x="92" y="212" width="28" height="42" fill="#F1F5FF"/><path d="M92 208h28" stroke="#F1F5FF" stroke-width="7" stroke-dasharray="7 5"/>
+      <rect x="196" y="224" width="32" height="32" fill="#F1F5FF"/><path d="M196 220h32" stroke="#F1F5FF" stroke-width="7" stroke-dasharray="7 5"/>
+      <g fill="#0A0E1A"><path d="M101 235a5 5 0 0 1 10 0v10h-10z"/><path d="M142 262a6 6 0 0 1 12 0v14h-12z"/><path d="M205 238a5 5 0 0 1 10 0v10h-10z"/></g>
+      <rect x="322" y="255" width="14" height="75" fill="#fff"/><rect x="319" y="248" width="20" height="9" fill="#0A0E1A"/><circle cx="329" cy="244" r="5" fill="#fff"/>
+      <rect y="440" width="400" height="60" fill="#F1F5FF"/>
+      <path d="M52 470Q62 420 54 345" stroke="#0A0E1A" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <g fill="#0A0E1A"><ellipse cx="30" cy="345" rx="34" ry="7" transform="rotate(-25 54 345)"/><ellipse cx="78" cy="345" rx="34" ry="7" transform="rotate(25 54 345)"/><ellipse cx="54" cy="328" rx="30" ry="7" transform="rotate(-80 54 345)"/><ellipse cx="38" cy="360" rx="30" ry="7" transform="rotate(25 54 345)"/><ellipse cx="72" cy="360" rx="30" ry="7" transform="rotate(-25 54 345)"/></g>
+    </svg>
+    <img src="images/malaga.jpg" alt="Málaga, Andalucía" loading="eager" onerror="this.remove()">
+    <div class="photo-tag"><i class="fas fa-location-dot"></i> Málaga, Andalucía</div>
   </div>
 </section>
 
