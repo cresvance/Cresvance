@@ -1,450 +1,1568 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth" style="scroll-padding-top:100px">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cresvance | Professional and Personal Advisory</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%230A0E1A'/><circle cx='50' cy='50' r='24' fill='none' stroke='%233B82F6' stroke-width='12'/></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-<style>
-:root{--ink:#0A0E1A;--ink2:#1D4ED8;--cream:#FFFFFF;--sand:#F1F5FF;--lime:#3B82F6;--coral:#2563EB;--muted:#5B6478;--line:#E1E7F5}
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden}
-h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-.02em;line-height:1.1}
-em,.hl{font-style:italic;color:var(--coral)}
-nav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 6%;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:600;font-size:1.5rem;color:var(--ink);text-decoration:none;letter-spacing:-.03em}
-.mark{width:26px;height:26px;border-radius:50%;border:7px solid var(--ink);box-shadow:5px 0 0 -1px var(--lime);margin-right:4px}
-.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.nav-links a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.9rem;padding:8px 14px;border-radius:50px;transition:.2s}
-.nav-links a:hover{background:var(--sand);color:var(--ink)}
-.langs{display:flex;gap:2px;margin-left:12px;padding:3px;background:var(--sand);border-radius:50px}
-.lang-btn{border:0;background:none;padding:5px 10px;border-radius:50px;font:700 .72rem 'DM Sans',sans-serif;color:var(--muted);cursor:pointer}
-.lang-btn.active{background:var(--ink);color:var(--lime)}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 28px;border-radius:50px;font:700 .92rem 'DM Sans',sans-serif;text-decoration:none;border:1.5px solid var(--ink);cursor:pointer;transition:.25s}
-.btn-dark{background:var(--ink);color:var(--cream)}
-.btn-dark:hover{background:var(--coral);color:#fff;border-color:var(--coral);transform:translateY(-2px)}
-.btn-ghost{background:transparent;color:var(--ink)}
-.btn-ghost:hover{background:var(--ink);color:var(--cream);transform:translateY(-2px)}
-.label{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:#fff;background:var(--coral);padding:6px 14px;border-radius:50px;margin-bottom:20px}
-/* hero */
-.hero{position:relative;padding:90px 6% 100px;min-height:86vh;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;overflow:hidden}
-.photo{position:relative;z-index:1;aspect-ratio:4/5;max-height:640px;width:100%;justify-self:center;border-radius:999px 999px 28px 28px;overflow:hidden;background:#BFD3FF;box-shadow:14px 14px 0 var(--coral)}
-.photo img,.photo svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.photo-tag{position:absolute;z-index:2;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;color:var(--ink);font-weight:700;font-size:.8rem;padding:8px 16px;border-radius:50px;display:flex;gap:8px;align-items:center;white-space:nowrap;box-shadow:0 6px 20px rgba(10,14,26,.2)}
-.photo-tag i{color:var(--coral)}
-.hero-content{position:relative;z-index:1;max-width:800px}
-.pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:50px;padding:8px 16px;font-weight:700;font-size:.82rem;margin-bottom:30px}
-.pill i{color:var(--coral)}
-.rot{position:relative;min-width:170px;height:1.3em}
-.rot span{position:absolute;left:0;opacity:0;transform:translateY(5px);transition:.35s;white-space:nowrap}
-.rot span.active{opacity:1;transform:none}
-.hero h1{font-size:clamp(3.2rem,7.5vw,6rem);margin-bottom:24px;letter-spacing:-.04em}
-.hero p{font-size:1.2rem;color:var(--muted);max-width:540px;margin-bottom:38px}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink);color:var(--cream);padding:20px 6%}
-.stat{padding:30px 28px;border-right:1px solid rgba(255,255,255,.1)}
-.stat:last-child{border:0}
-.stat b{font-family:'Fraunces',serif;font-size:3rem;font-weight:600;color:var(--lime);display:block;line-height:1}
-.stat span{font-size:.85rem;opacity:.65}
-/* tax */
-.insights{padding:100px 6%}
-.insights h2,.services h2{font-size:clamp(2.2rem,4.5vw,3.6rem);margin-bottom:44px;max-width:640px}
-.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;transition:.3s}
-.card:hover{transform:translateY(-6px) rotate(-.6deg);border-color:var(--ink);box-shadow:8px 8px 0 var(--lime)}
-.card i{width:46px;height:46px;border-radius:14px;background:var(--cream);display:flex;align-items:center;justify-content:center;color:var(--coral);margin-bottom:18px;font-size:1.1rem}
-.card h4{font-size:1.2rem;margin-bottom:8px}
-.card p{font-size:.9rem;color:var(--muted)}
-.card p b{color:var(--ink)}
-/* services */
-.services{padding:100px 6%;background:var(--sand)}
-.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.tile{background:var(--cream);border-radius:28px;padding:36px;display:flex;flex-direction:column;border:1px solid var(--line);transition:.3s}
-.tile:hover{transform:translateY(-6px)}
-.tile .ic{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--lime);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:22px}
-.tile h3{font-size:1.5rem;margin-bottom:10px}
-.tile p{font-size:.92rem;color:var(--muted)}
-.tile ul{list-style:none;margin-top:auto;padding-top:22px}
-.tile li{font-size:.88rem;font-weight:500;padding:9px 0;border-top:1px solid var(--line);display:flex;gap:10px}
-.tile li::before{content:"✦";color:var(--coral);font-size:.7rem;padding-top:3px}
-.span2{grid-column:span 2}
-.tile.dark{background:var(--ink);color:var(--cream);border-color:var(--ink)}
-.tile.dark .ic{background:var(--lime);color:#fff}
-.tile.dark p{color:rgba(255,255,255,.65)}
-.tile.dark li{border-color:rgba(255,255,255,.12)}
-/* nomad */
-.nomad{padding:110px 6%;background:var(--ink2);color:var(--cream);position:relative;overflow:hidden}
-.nomad::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:#fff;opacity:.08;right:-160px;top:-160px}
-.nomad-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:56px;position:relative}
-.nomad h2{font-size:clamp(2.6rem,5.5vw,4.6rem);letter-spacing:-.035em}
-.nomad h2 span{font-style:italic;color:#BFD3FF}
-.nomad-head p{color:rgba(255,255,255,.7);margin-bottom:12px}
-.nomad-head strong{color:#fff}
-.ncards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:44px;position:relative}
-.ncard{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:30px;transition:.3s}
-.ncard:hover{background:rgba(255,255,255,.14);border-color:#fff;transform:translateY(-5px)}
-.ncard i{color:#fff;font-size:1.3rem;margin-bottom:16px;display:block}
-.ncard h4{font-size:1.2rem;margin-bottom:8px}
-.ncard p{font-size:.88rem;color:rgba(255,255,255,.6)}
-.cta{background:#fff;color:var(--ink);border-radius:32px;padding:44px 50px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;position:relative}
-.cta h4{font-size:2rem;margin-bottom:6px}
-.cta p{font-size:.95rem;opacity:.75}
-.cta .btn-dark:hover{background:var(--coral);color:#fff;border-color:var(--coral)}.cta .btn-ghost{border-color:var(--ink)}
-.note{margin-top:20px;display:flex;gap:14px;align-items:center;font-size:.85rem;color:rgba(255,255,255,.6);position:relative}
-.note i{color:#fff}
-.note strong{color:#fff}
-/* footer */
-footer{background:var(--ink);color:var(--cream);padding:90px 6% 40px}
-.f-top{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:start}
-.f-big{font-family:'Fraunces',serif;font-size:clamp(2.4rem,5vw,4rem);line-height:1;letter-spacing:-.035em;margin-bottom:18px}
-.f-big i{color:var(--lime)}
-.f-brand p{color:rgba(255,255,255,.55);max-width:320px;font-size:.92rem}
-.socials{display:flex;gap:10px;margin-top:24px}
-.socials a{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;color:var(--cream);text-decoration:none;transition:.2s}
-.socials a:hover{background:var(--lime);color:#fff;border-color:var(--lime)}
-.f-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:.9rem}
-.f-right a{color:rgba(255,255,255,.7);text-decoration:none}
-.f-right a:hover{color:var(--lime)}
-.f-right i{color:var(--lime);margin-right:8px}
-.legal{margin-top:60px;padding-top:26px;border-top:1px solid rgba(255,255,255,.1)}
-.legal-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:16px}
-.legal-links a{font-size:.78rem;color:rgba(255,255,255,.45);text-decoration:none}
-.legal-links a:hover{color:#fff}
-.bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.75rem;color:rgba(255,255,255,.35)}
-/* cookies */
-#cookie-banner{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:calc(100% - 40px);max-width:560px;background:#fff;padding:24px 28px;border-radius:24px;box-shadow:0 20px 60px rgba(10,14,26,.25);z-index:999;border:1px solid var(--line)}
-#cookie-banner h4{font-size:1.1rem;margin-bottom:8px}
-#cookie-banner p{font-size:.82rem;color:var(--muted)}
-#cookie-panel{display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.set{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:8px}
-.cbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.cb{flex:1;min-width:100px;padding:10px 14px;font:700 .8rem 'DM Sans',sans-serif;border-radius:50px;border:1.5px solid var(--ink);cursor:pointer;background:#fff;color:var(--ink)}
-.cb.p{background:var(--ink);color:var(--cream)}
-/* reveal */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
-.reveal.active{opacity:1;transform:none}
-@media(max-width:1000px){.nomad-head,.f-top{grid-template-columns:1fr;gap:28px}.ncards{grid-template-columns:repeat(2,1fr)}.f-right{align-items:flex-start}}
-@media(max-width:1000px){.hero{grid-template-columns:1fr;gap:50px}.photo{max-width:380px}}
-@media(max-width:768px){.bento{grid-template-columns:1fr}.span2{grid-column:span 1}.ncards{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid rgba(255,255,255,.1)}.cta{padding:30px 26px}.hero{padding:70px 5%;min-height:auto}.langs{margin-left:4px}.nav-links a{padding:6px 8px;font-size:.8rem}nav{padding:1rem 5%}}
-@media(max-width:480px){.ctas .btn{width:100%;justify-content:center}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRESVANCE &amp; PARTNERS — People Advisory Services &amp; Consulting</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23000000'/><text x='50' y='62' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='900' font-size='44' fill='%23FFFFFF'>CE.</text><rect x='20' y='74' width='60' height='5' fill='%23FFFFFF'/></svg>">
+
+  <!-- Fonts: Inter (Neo-grotesque fallback for Helvetica Neue) & JetBrains Mono for subtle indices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            vWhite: '#FFFFFF',
+            vBlack: '#000000',
+            vGrey: '#F2F2F2',
+            vInk: '#111111',
+            vMuted: '#555555',
+            vSubtle: '#888888',
+            vLine: '#E5E5E5',
+            vDarkLine: '#222222',
+            vDarkCard: '#0A0A0A'
+          },
+          fontFamily: {
+            sans: ['"Helvetica Neue"', 'Inter', 'Arial', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Strict Sharp Architectural Geometry (0px) */
+    *, *::before, *::after {
+      border-radius: 0px !important;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', 'Inter', Arial, sans-serif;
+      background-color: #FFFFFF;
+      color: #000000;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Volchok-Style Giant Vertical Watermark Typography */
+    .volchok-watermark {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-weight: 900;
+      font-size: clamp(4.5rem, 10vw, 9rem);
+      line-height: 0.85;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      user-select: none;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* Dynamic CE. -> CRESVANCE & PARTNERS Logo (NO BACKGROUND BOX) */
+    /* Initial state at top of page: ONLY "CE." with horizontal underline. Expands on hover OR scroll. */
+    .ce-dynamic-logo {
+      display: inline-flex;
+      align-items: center;
+      color: #FFFFFF;
+      text-decoration: none;
+      position: relative;
+    }
+    .ce-monogram-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1;
+    }
+    .ce-monogram {
+      font-family: 'Helvetica Neue', 'Inter', Arial, sans-serif;
+      font-weight: 900;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: #FFFFFF;
+    }
+    .ce-underline-bar {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background-color: #FFFFFF;
+      margin-top: 3px;
+      transform-origin: left center;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Volchok Navigation Dropdowns */
+    .nav-dropdown-wrap {
+      position: relative;
+    }
+    .nav-dropdown-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      min-width: 270px;
+      background: #FFFFFF;
+      border: 1px solid #000000;
+      padding: 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+      z-index: 60;
+    }
+    .nav-dropdown-wrap:hover .nav-dropdown-menu,
+    .nav-dropdown-wrap:focus-within .nav-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* Kinetic 15-Country Marquee */
+    @keyframes countryMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .country-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: countryMarquee 36s linear infinite;
+    }
+    .country-marquee-wrap:hover .country-marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Subtle Pulse Indicator */
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(0.8); }
+    }
+    .live-dot {
+      animation: livePulse 2s ease-in-out infinite;
+    }
+
+    /* Minimalist Range Slider (Beckham Law Estimator) */
+    input[type="range"].bw-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.25);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].bw-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 24px;
+      background: #FFFFFF;
+      border: 1px solid #000000;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].bw-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"].bw-slider::-moz-range-thumb {
+      width: 14px;
+      height: 24px;
+      background: #FFFFFF;
+      border: 1px solid #000000;
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    /* Editorial Underline Hover */
+    .v-link {
+      position: relative;
+      display: inline-block;
+    }
+    .v-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1.5px;
+      background-color: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.25s ease;
+    }
+    .v-link:hover::after,
+    .v-link.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Footer tagline animation */
+    .ft-word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.16em;margin-bottom:-.16em;margin-right:.24em}
+    .ft-word>span{display:inline-block;position:relative;transform:translateY(112%);transition:transform .95s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i)*.12s)}
+    :is(.footer-tagline,.hero-anim).in-view .ft-word>span{transform:translateY(0)}
+    .ft-shimmer{background:linear-gradient(100deg,#fff 38%,#8a8a8a 50%,#fff 62%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    :is(.footer-tagline,.hero-anim).in-view .ft-shimmer{animation:ftShimmer 3.6s ease-in-out 1.4s infinite}
+    @keyframes ftShimmer{0%{background-position:100% 0}60%,100%{background-position:0% 0}}
+    .ft-strike{transition:color .6s ease 1.7s,-webkit-text-fill-color .6s ease 1.7s}
+    .ft-strike::after{content:"";position:absolute;left:-1%;right:-1%;top:56%;height:.075em;background:#fff;transform:scaleX(0);transform-origin:left center;transition:transform .8s cubic-bezier(.77,0,.18,1) 1.5s}
+    :is(.footer-tagline,.hero-anim).in-view .ft-strike{color:rgba(255,255,255,.32)}
+    :is(.footer-tagline,.hero-anim).in-view .ft-strike::after{transform:scaleX(1)}
+    .ft-dot{display:inline-block;opacity:0;transform:scale(0);transition:opacity .4s ease 1.2s,transform .5s cubic-bezier(.34,1.56,.64,1) 1.2s}
+    :is(.footer-tagline,.hero-anim).in-view .ft-dot{opacity:1;transform:scale(1);animation:ftPulse 2.4s ease-in-out 2.2s infinite}
+    @keyframes ftPulse{0%,100%{opacity:1}50%{opacity:.25}}
+    .ft-rule{height:1px;background:#fff;transform:scaleX(0);transform-origin:left center;transition:transform 1.4s cubic-bezier(.22,1,.36,1) .9s}
+    :is(.footer-tagline,.hero-anim).in-view .ft-rule{transform:scaleX(1)}
+    @media (prefers-reduced-motion:reduce){
+      .ft-word>span,.ft-dot,.ft-rule,.ft-strike::after{transition:none!important;animation:none!important;transform:none!important;opacity:1!important}
+      .ft-shimmer{animation:none!important}
+    }
+    /* Hero title: same animation, dark shimmer for the light background */
+    .hero-anim .ft-shimmer{background-image:linear-gradient(100deg,#000 38%,#9a9a9a 50%,#000 62%)}
+    .hero-anim .ft-word{margin-right:.2em}
+    .hero-anim .ft-dot{margin-left:0}
+    @media (prefers-reduced-motion:reduce){.hero-anim .ft-shimmer{animation:none!important}}
+  </style>
 </head>
-<body>
+<body class="bg-vWhite text-vBlack selection:bg-vBlack selection:text-vWhite">
 
-<nav>
-  <a href="#" class="logo"><span class="mark"></span>cresvance</a>
-  <div class="nav-links">
-    <a href="#services" data-translate="nav_expertise">Expertise</a>
-    <a href="#nomad" data-translate="nav_nomad">Nomad Visa</a>
-    <a href="#contact" data-translate="nav_contact">Contact</a>
-    <div class="langs">
-      <button class="lang-btn active" data-lang="en">EN</button>
-      <button class="lang-btn" data-lang="es">ES</button>
-      <button class="lang-btn" data-lang="de">DE</button>
-      <button class="lang-btn" data-lang="it">IT</button>
-      <button class="lang-btn" data-lang="fr">FR</button>
-    </div>
-  </div>
-</nav>
+  <!-- ===================================================================== -->
+  <!-- 1. VOLCHOK TWO-TIER HEADER (BLACK TOP BAR + STICKY WHITE NAV BAR)     -->
+  <!-- ===================================================================== -->
+  <!-- TIER 1: Solid Pure Black (#000000) Top Bar -->
+  <div class="sticky top-0 z-[60] bg-vBlack text-vWhite h-[52px] px-[5%] flex items-center">
+    <div class="w-full max-w-[1440px] mx-auto flex items-center justify-between gap-4">
+      <!-- Fixed logo: "CE." with underline (always intact) -->
+      <a href="#" id="header-logo" class="ce-dynamic-logo" aria-label="Cresvance & Partners">
+        <span class="ce-monogram-wrap">
+          <span class="ce-monogram">CE.</span>
+          <span class="ce-underline-bar"></span>
+        </span>
+      </a>
 
-<section class="hero">
-  <div class="hero-content">
-    <div class="pill reveal"><i class="fas fa-language"></i>
-      <div class="rot">
-        <span class="active" data-lang="en">We speak your language</span>
-        <span data-lang="es">Hablamos tu idioma</span>
-        <span data-lang="de">Wir sprechen Ihre Sprache</span>
-        <span data-lang="it">Parliamo la tua lingua</span>
-        <span data-lang="fr">Nous parlons votre langue</span>
+      <!-- Clean 5-Language Switcher (NO slashes) -->
+      <div class="flex items-center gap-3 sm:gap-4 font-sans text-[11px] font-bold uppercase tracking-[0.08em]" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn text-vWhite border-b border-vWhite pb-0.5 transition-colors" data-lang="en">EN</button>
+        <button type="button" class="lang-btn text-white/45 hover:text-vWhite pb-0.5 transition-colors" data-lang="es">ES</button>
+        <button type="button" class="lang-btn text-white/45 hover:text-vWhite pb-0.5 transition-colors" data-lang="de">DE</button>
+        <button type="button" class="lang-btn text-white/45 hover:text-vWhite pb-0.5 transition-colors" data-lang="it">IT</button>
+        <button type="button" class="lang-btn text-white/45 hover:text-vWhite pb-0.5 transition-colors" data-lang="fr">FR</button>
       </div>
     </div>
-    <h1 class="reveal" data-translate="hero_title">We walk you <br><em>through it.</em></h1>
-    <p class="reveal" data-translate="hero_subtitle">Direct and personal advisory for expats in Spain. Professional expertise and on-site support for your peace of mind.</p>
-    <div class="ctas reveal">
-      <a href="https://calendly.com/hello-cresvance/new-meeting" target="_blank" class="btn btn-dark"><span data-translate="btn_consultation">Free Consultation</span> <i class="fas fa-arrow-right"></i></a>
-      <a href="https://api.whatsapp.com/send/?phone=34602593904&text&type=phone_number&app_absent=0" target="_blank" class="btn btn-ghost"><i class="fab fa-whatsapp"></i> <span data-translate="btn_whatsapp">Chat with us</span></a>
+  </div>
+
+  <!-- TIER 2: Sticky Pure White (#FFFFFF) Navigation Bar -->
+  <header class="sticky top-[52px] z-50 bg-vWhite border-b border-vLine h-[48px] px-[5%] flex items-center">
+    <div class="w-full max-w-[1440px] mx-auto flex items-center justify-between lg:justify-end gap-6">
+      <!-- Mobile Brand Subtitle -->
+      <span class="lg:hidden text-[10px] font-bold uppercase tracking-[0.12em] text-vBlack">
+        PEOPLE ADVISORY · SPAIN
+      </span>
+
+      <!-- Desktop Right-Aligned Volchok-Style Menu -->
+      <nav class="hidden lg:flex items-center gap-8 text-[11px] font-extrabold uppercase tracking-[0.06em] text-vBlack" aria-label="Primary navigation">
+        <!-- PAS ▾ (Opens People Advisory Services) -->
+        <div class="nav-dropdown-wrap py-3">
+          <a href="#services" onclick="selectServiceTab('advisory')" class="hover:opacity-60 transition-opacity inline-flex items-center gap-1">
+            <span>PAS</span> <span class="text-[9px]">▾</span>
+          </a>
+          <div class="nav-dropdown-menu">
+            <div class="px-4 py-2.5 bg-vBlack text-vWhite text-[10px] font-extrabold uppercase tracking-[0.1em]" data-translate="tab_advisory">
+              PEOPLE ADVISORY SERVICES
+            </div>
+            <a href="#services" onclick="selectServiceTab('advisory')" class="block px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-vBlack hover:bg-vGrey border-b border-vLine" data-translate="dd_biz">Business Consulting &amp; Strategy</a>
+            <a href="#services" onclick="selectServiceTab('advisory')" class="block px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-vBlack hover:bg-vGrey border-b border-vLine" data-translate="dd_reloc">Relocation &amp; Expat Advisory</a>
+            <a href="#services" onclick="selectServiceTab('advisory')" class="block px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-vBlack hover:bg-vGrey border-b border-vLine" data-translate="dd_bank">Banking &amp; Local Setup</a>
+            <a href="#services" onclick="selectServiceTab('advisory')" class="block px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-vBlack hover:bg-vGrey" data-translate="dd_rent">Rental Deposit &amp; Contracts</a>
+          </div>
+        </div>
+
+        <!-- IMMIGRATION ▾ -->
+        <div class="nav-dropdown-wrap py-3">
+          <a href="#services" onclick="selectServiceTab('immigration')" class="hover:opacity-60 transition-opacity inline-flex items-center gap-1">
+            <span data-translate="nav_immigration">IMMIGRATION</span> <span class="text-[9px]">▾</span>
+          </a>
+          <div class="nav-dropdown-menu">
+            <a href="#nomad" class="block px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-vBlack hover:bg-vGrey border-b border-vLine" data-translate="dd_dnv">Digital Nomad Visa</a>
+            <a href="#services" onclick="selectServiceTab('immigration')" class="block px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-vBlack hover:bg-vGrey border-b border-vLine" data-translate="dd_nlv">Non-Lucrative Visa</a>
+            <a href="#services" onclick="selectServiceTab('immigration')" class="block px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-vBlack hover:bg-vGrey border-b border-vLine" data-translate="dd_tie">Full-Cycle TIE Management</a>
+            <a href="#services" onclick="selectServiceTab('immigration')" class="block px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-vBlack hover:bg-vGrey" data-translate="dd_nie">NIE EU &amp; Non-EU</a>
+          </div>
+        </div>
+
+        <!-- TAX ▾ -->
+        <div class="nav-dropdown-wrap py-3">
+          <a href="#services" onclick="selectServiceTab('tax')" class="hover:opacity-60 transition-opacity inline-flex items-center gap-1">
+            <span data-translate="nav_tax">TAX</span> <span class="text-[9px]">▾</span>
+          </a>
+          <div class="nav-dropdown-menu">
+            <a href="#services" onclick="selectServiceTab('tax')" class="block px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-vBlack hover:bg-vGrey border-b border-vLine" data-translate="dd_beckham_req">Beckham Law Request</a>
+            <a href="#services" onclick="selectServiceTab('tax')" class="block px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-vBlack hover:bg-vGrey border-b border-vLine" data-translate="dd_irpf">IRPF Annual Filings</a>
+            <a href="#services" onclick="selectServiceTab('tax')" class="block px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-vBlack hover:bg-vGrey border-b border-vLine" data-translate="dd_autonomo">Autónomo &amp; Accounting</a>
+            <a href="#services" onclick="selectServiceTab('tax')" class="block px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-vBlack hover:bg-vGrey" data-translate="dd_andalusia">Andalusia 2026 Deductions</a>
+          </div>
+        </div>
+
+        <a href="#reviews" class="v-link hover:opacity-60" data-translate="nav_reviews">REVIEWS</a>
+        <a href="#contact" class="v-link hover:opacity-60" data-translate="nav_contact">CONTACT</a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button type="button" id="mobile-menu-btn" class="lg:hidden p-2 text-vBlack" aria-label="Open menu">
+        <i class="fas fa-bars text-base"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Down Drawer -->
+  <div id="mobile-drawer" class="hidden lg:hidden fixed inset-x-0 top-[100px] z-40 bg-vWhite border-b border-vBlack px-[6%] py-6">
+    <div class="space-y-4 text-xs font-extrabold uppercase tracking-[0.08em]">
+      <a href="#services" onclick="selectServiceTab('advisory'); closeMobileDrawer()" class="block py-2 border-b border-vLine" data-translate="tab_advisory">PEOPLE ADVISORY SERVICES (PAS)</a>
+      <a href="#services" onclick="selectServiceTab('immigration'); closeMobileDrawer()" class="block py-2 border-b border-vLine" data-translate="nav_immigration">IMMIGRATION</a>
+      <a href="#services" onclick="selectServiceTab('tax'); closeMobileDrawer()" class="block py-2 border-b border-vLine" data-translate="nav_tax">TAX</a>
+      <a href="#reviews" onclick="closeMobileDrawer()" class="block py-2 border-b border-vLine" data-translate="nav_reviews">REVIEWS</a>
+      <a href="#contact" onclick="closeMobileDrawer()" class="block py-2 border-b border-vLine" data-translate="nav_contact">CONTACT</a>
+      <a href="https://calendly.com/hello-cresvance/new-meeting" target="_blank" rel="noopener noreferrer"
+         class="block text-center bg-vBlack text-vWhite py-3.5 mt-4" data-translate="btn_book">
+        FREE CONSULTATION
+      </a>
     </div>
   </div>
-<div class="photo reveal">
-    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#BFD3FF"/></linearGradient></defs>
-      <rect width="400" height="500" fill="url(#sk)"/>
-      <circle cx="290" cy="150" r="46" fill="#fff" opacity=".92"/>
-      <path d="M0 330 Q90 270 180 300 T400 290 V360 H0Z" fill="#8FB3FF"/>
-      <rect y="345" width="400" height="110" fill="#1D4ED8"/>
-      <g stroke="#fff" stroke-width="2" opacity=".35" fill="none"><path d="M20 370h60M120 385h80M250 372h90M60 405h70M200 415h100"/></g>
-      <path d="M0 360V300Q110 225 235 250L400 335V360Z" fill="#0A0E1A"/>
-      <rect x="70" y="250" width="170" height="32" fill="#F1F5FF"/>
-      <path d="M70 246H240" stroke="#F1F5FF" stroke-width="8" stroke-dasharray="10 8"/>
-      <rect x="92" y="212" width="28" height="42" fill="#F1F5FF"/><path d="M92 208h28" stroke="#F1F5FF" stroke-width="7" stroke-dasharray="7 5"/>
-      <rect x="196" y="224" width="32" height="32" fill="#F1F5FF"/><path d="M196 220h32" stroke="#F1F5FF" stroke-width="7" stroke-dasharray="7 5"/>
-      <g fill="#0A0E1A"><path d="M101 235a5 5 0 0 1 10 0v10h-10z"/><path d="M142 262a6 6 0 0 1 12 0v14h-12z"/><path d="M205 238a5 5 0 0 1 10 0v10h-10z"/></g>
-      <rect x="322" y="255" width="14" height="75" fill="#fff"/><rect x="319" y="248" width="20" height="9" fill="#0A0E1A"/><circle cx="329" cy="244" r="5" fill="#fff"/>
-      <rect y="440" width="400" height="60" fill="#F1F5FF"/>
-      <path d="M52 470Q62 420 54 345" stroke="#0A0E1A" stroke-width="7" fill="none" stroke-linecap="round"/>
-      <g fill="#0A0E1A"><ellipse cx="30" cy="345" rx="34" ry="7" transform="rotate(-25 54 345)"/><ellipse cx="78" cy="345" rx="34" ry="7" transform="rotate(25 54 345)"/><ellipse cx="54" cy="328" rx="30" ry="7" transform="rotate(-80 54 345)"/><ellipse cx="38" cy="360" rx="30" ry="7" transform="rotate(25 54 345)"/><ellipse cx="72" cy="360" rx="30" ry="7" transform="rotate(-25 54 345)"/></g>
-    </svg>
-    <img src="images/malaga.jpg" alt="Málaga, Andalucía" loading="eager" onerror="this.remove()">
-    <div class="photo-tag"><i class="fas fa-location-dot"></i> Málaga, Andalucía</div>
-  </div>
-</section>
 
-<div class="stats">
-  <div class="stat reveal"><b>5+</b><span data-translate="stat_languages">Languages spoken</span></div>
-  <div class="stat reveal"><b>100%</b><span data-translate="stat_expat">Expat-focused</span></div>
-  <div class="stat reveal"><b>1:1</b><span data-translate="stat_personal">Personal, on-site support</span></div>
-</div>
-
-<section class="insights">
-  <div class="label reveal" data-translate="insight_badge">Andalusia 2026 Tax Update</div>
-  <h2 class="reveal" data-translate="insight_title">Maximize your <em>returns</em></h2>
-  <div class="grid4">
-    <div class="card reveal"><i class="fas fa-dumbbell"></i><h4 data-translate="d1t">Sports and Health</h4><p data-translate="d1d">Recover <b>15% of gym fees</b> and sports memberships. Maximize your health and your savings.</p></div>
-    <div class="card reveal"><i class="fas fa-paw"></i><h4 data-translate="d2t">Pet Healthcare</h4><p data-translate="d2d">Claim <b>15% of veterinary expenses</b> for preventive care and check-ups for your pets.</p></div>
-    <div class="card reveal"><i class="fas fa-home"></i><h4 data-translate="d3t">Renting</h4><p data-translate="d3d"><b>15% deduction</b> on rent for residents under 35 or over 65 years old.</p></div>
-    <div class="card reveal"><i class="fas fa-book"></i><h4 data-translate="d4t">Education</h4><p data-translate="d4d">Deductions for <b>language classes and textbooks</b> to support your family's growth.</p></div>
-  </div>
-</section>
-
-<section id="services" class="services">
-  <div class="label reveal" data-translate="services_label">What we do</div>
-  <h2 class="reveal" data-translate="services_heading">Everything you need. <em>Nothing you don't.</em></h2>
-  <div class="bento">
-    <div class="tile dark span2 reveal"><div class="ic"><i class="fas fa-calculator"></i></div><h3 data-translate="s1t">Taxation and Invoicing</h3><p data-translate="s1d">Personalized tax management with no technical jargon.</p>
-      <ul><li data-translate="s1a">Annual Income Tax filings</li><li data-translate="s1b">Autónomo management and registration</li><li data-translate="s1c">Professional Invoicing setup and monthly support</li></ul></div>
-    <div class="tile reveal"><div class="ic"><i class="fas fa-passport"></i></div><h3 data-translate="s2t">Residency and NIE</h3><p data-translate="s2d">We accompany you to your appointments — every step of the way.</p>
-      <ul><li data-translate="s2a">NIE for non-EU nationals</li><li data-translate="s2b">NIE for EU citizens</li><li data-translate="s2c">TIE fingerprinting appointments</li></ul></div>
-    <div class="tile reveal"><div class="ic"><i class="fas fa-file-signature"></i></div><h3 data-translate="s3t">Bureaucracy</h3>
-      <ul><li data-translate="s3a">Rental Deposit management</li><li data-translate="s3b">Digital Notification tracking</li><li data-translate="s3c">Banking recommendations and setup</li></ul></div>
-    <div class="tile span2 reveal"><div class="ic"><i class="fas fa-fingerprint"></i></div><h3 data-translate="s4t">Digital and Kit Digital</h3><p data-translate="s4d">We bridge the digital gap in Spain for you.</p>
-      <ul><li data-translate="s4a"><b>Kit Digital for Autónomos:</b> Complete grant management</li><li data-translate="s4b">Digital Certificate installation and setup</li><li data-translate="s4c">Spanish Healthcare (SIP) card registration</li></ul></div>
-  </div>
-</section>
-
-<section id="nomad" class="nomad">
-  <div class="label reveal" data-translate="nomad_badge">Digital Nomad Visa · Spain</div>
-  <div class="nomad-head reveal">
-    <h2 data-translate="nomad_title">Live &amp; work in Spain. <span>Legally.</span></h2>
-    <div><p data-translate="nomad_i1">Spain's Digital Nomad Visa opens the door to a new way of living. Our advisory team guides you through every requirement, so you can focus on the move.</p>
-    <p data-translate="nomad_i2">We handle the process with you from start to finish, <strong>whether you apply from your home country or already from within Spain.</strong></p></div>
-  </div>
-  <div class="ncards reveal">
-    <div class="ncard"><i class="fas fa-laptop-house"></i><h4 data-translate="n1t">Who qualifies</h4><p data-translate="n1d">Remote workers employed under a foreign contract or W-2, freelancers with international clients, and self-employed professionals earning above Spain's income threshold.</p></div>
-    <div class="ncard"><i class="fas fa-file-alt"></i><h4 data-translate="n2t">Document preparation</h4><p data-translate="n2d">We guide you through every required document: contracts, apostilles, criminal records, health insurance and more.</p></div>
-    <div class="ncard"><i class="fas fa-building-columns"></i><h4 data-translate="n3t">Consulate or in-country</h4><p data-translate="n3d">Apply from your home consulate before arriving, or switch status from inside Spain. We support both routes.</p></div>
-    <div class="ncard"><i class="fas fa-percent"></i><h4 data-translate="n4t">Beckham Law tax benefit</h4><p data-translate="n4d">Pay a flat 24% income tax rate instead of up to 47% for the first 6 years. We handle the application for you.</p></div>
-    <div class="ncard"><i class="fas fa-sun"></i><h4 data-translate="n5t">Non-Lucrative Visa (NLV)</h4><p data-translate="n5d">Not working remotely but want to live in Spain on passive income or savings? We assess your eligibility and manage the full application.</p></div>
-    <div class="ncard"><i class="fas fa-arrows-rotate"></i><h4 data-translate="n6t">Renewal support</h4><p data-translate="n6d">We track your renewal deadlines and handle the entire process proactively, so you never have to worry about lapsing status.</p></div>
-  </div>
-  <div class="cta reveal">
-    <div><h4 data-translate="cta_t">Check if you are eligible</h4><p data-translate="cta_d">Book a free 30-minute call and find out if the Digital Nomad Visa is the right path for you.</p></div>
-    <div class="ctas">
-      <a href="https://calendly.com/hello-cresvance/new-meeting" target="_blank" class="btn btn-dark"><i class="fas fa-arrow-right"></i> <span data-translate="cta_b1">Free eligibility check</span></a>
-      <a href="https://api.whatsapp.com/send/?phone=34602593904&text&type=phone_number&app_absent=0" target="_blank" class="btn btn-ghost"><i class="fab fa-whatsapp"></i> <span data-translate="cta_b2">Ask us on WhatsApp</span></a>
+  <!-- ===================================================================== -->
+  <!-- 2. HERO SECTION & DYNAMIC 15-COUNTRY GLOBAL FOOTPRINT                 -->
+  <!-- ===================================================================== -->
+  <section id="global-reach" class="relative bg-vGrey px-[5%] pt-16 sm:pt-24 pb-16 overflow-hidden border-b border-vLine">
+    <!-- Giant Vertical Watermark -->
+    <div class="volchok-watermark text-vWhite absolute right-[1.5%] top-6 z-0 hidden xl:block" aria-hidden="true">
+      ADVISORY
     </div>
-  </div>
-  <div class="note reveal"><i class="fas fa-info-circle"></i><p data-translate="note"><strong>Applying from abroad?</strong> We work with you remotely and coordinate directly with your local Spanish consulate. No need to be in Spain to get started.</p></div>
-</section>
 
-<footer id="contact">
-  <div class="f-top">
-    <div class="f-brand">
-      <div class="f-big">Let's talk<i>.</i></div>
-      <p data-translate="footer_tagline">Simplifying Spanish bureaucracy for you.</p>
-      <div class="socials">
-        <a href="https://www.linkedin.com/company/cresvance" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-        <a href="https://www.instagram.com/Cresvance_support" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="mailto:hello@cresvance.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-        <a href="https://api.whatsapp.com/send/?phone=34602593904" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <div class="max-w-[1440px] mx-auto relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-start">
+
+        <!-- Left Column: People Advisory Services & Consulting Positioning -->
+        <div class="lg:col-span-6 reveal">
+          <div class="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-vBlack mb-7">
+            <span class="w-2 h-2 bg-vBlack live-dot"></span>
+            <span data-translate="hero_kicker">CRESVANCE &amp; PARTNERS · SPAIN</span>
+          </div>
+
+          <h1 class="font-black uppercase text-4xl sm:text-5xl xl:text-[4.4rem] leading-[0.94] tracking-[-0.035em] text-vBlack mb-7" data-translate="hero_title">
+            WE WALK WITH YOU<br>EVERY STEP<br>OF THE WAY.
+          </h1>
+
+          <p class="text-sm sm:text-base text-vMuted max-w-lg leading-relaxed mb-10" data-translate="hero_subtitle">
+            Direct, personal advice for expats in Spain. Professional experience and in-person support for your peace of mind.
+          </p>
+
+          <!-- Sharp Black & White CTAs -->
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="https://calendly.com/hello-cresvance/new-meeting" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-3 bg-vBlack text-vWhite hover:bg-vInk px-7 py-4 text-xs font-extrabold uppercase tracking-[0.09em] transition-colors">
+              <span data-translate="btn_book">FREE CONSULTATION</span>
+              <span>→</span>
+            </a>
+            <a href="https://api.whatsapp.com/send/?phone=34602593904&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2.5 bg-transparent text-vBlack border border-vBlack hover:bg-vBlack hover:text-vWhite px-7 py-4 text-xs font-extrabold uppercase tracking-[0.09em] transition-colors">
+              <i class="fab fa-whatsapp text-sm"></i>
+              <span data-translate="btn_whatsapp">WHATSAPP</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive 15-Country Global Client Footprint -->
+        <div class="lg:col-span-6 lg:pl-6 reveal">
+          <div class="border-t-2 border-vBlack pt-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-[0.08em] text-vMuted mb-6">
+              <span data-translate="footprint_label">GLOBAL CLIENT FOOTPRINT · 15 COUNTRIES</span>
+              <span class="text-vBlack font-mono font-bold" id="country-counter">01 · 15</span>
+            </div>
+
+            <!-- Live Editorial Spotlight Display -->
+            <div class="bg-vWhite border border-vLine p-6 sm:p-8 mb-6">
+              <div class="flex items-baseline justify-between gap-4 mb-3">
+                <span id="spotlight-iso" class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-vWhite bg-vBlack px-2.5 py-1">US</span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.1em] text-vMuted" data-translate="footprint_active">ACTIVE ADVISORY CORRIDOR</span>
+              </div>
+              <div id="spotlight-name" class="font-black uppercase text-3xl sm:text-5xl tracking-[-0.03em] leading-none text-vBlack transition-opacity duration-200">
+                UNITED STATES
+              </div>
+              <div id="spotlight-scope" class="mt-3 text-xs font-medium uppercase tracking-[0.05em] text-vMuted">
+                Cross-Border Tax, DNV &amp; People Advisory
+              </div>
+            </div>
+
+            <!-- Interactive Clickable/Hoverable Index of All 15 Countries -->
+            <div id="countries-index" class="flex flex-wrap gap-x-4 gap-y-2.5 text-[11px] font-bold uppercase tracking-[0.05em]">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continuous Pure Black Horizontal Marquee Strip of All 15 Countries -->
+      <div class="mt-16 bg-vBlack text-vWhite country-marquee-wrap overflow-hidden py-3.5 reveal">
+        <div id="countries-marquee" class="country-marquee-track">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Clean Hairline Stats Bar -->
+      <div class="mt-12 pt-8 border-t border-vLine grid grid-cols-1 sm:grid-cols-3 gap-8 reveal">
+        <div>
+          <div class="font-black text-3xl sm:text-4xl tracking-[-0.03em] text-vBlack">15</div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.08em] text-vMuted mt-1" data-translate="stat_countries">COUNTRIES ADVISED</div>
+        </div>
+        <div>
+          <div class="font-black text-3xl sm:text-4xl tracking-[-0.03em] text-vBlack">5+</div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.08em] text-vMuted mt-1" data-translate="stat_languages">LANGUAGES SPOKEN</div>
+        </div>
+        <div>
+          <div class="font-black text-3xl sm:text-4xl tracking-[-0.03em] text-vBlack">1:1</div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.08em] text-vMuted mt-1" data-translate="stat_personal">PARTNER-LED ON-SITE EXECUTION</div>
+        </div>
       </div>
     </div>
-    <div class="f-right">
-      <div><i class="fas fa-map-marker-alt"></i>Málaga &amp; Remote</div>
-      <div><i class="fas fa-envelope"></i><a href="mailto:hello@cresvance.com">hello@cresvance.com</a></div>
-      <div><i class="fab fa-whatsapp"></i><a href="https://api.whatsapp.com/send/?phone=34602593904" target="_blank">+34 602 593 904</a></div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. THREE SERVICE LINES (PAS, IMMIGRATION, TAX — NO DIGITAL/KIT)       -->
+  <!-- ===================================================================== -->
+  <section id="services" class="relative bg-vWhite px-[5%] py-24 overflow-hidden border-b border-vLine">
+    <!-- Giant Vertical Watermark -->
+    <div class="volchok-watermark text-vGrey absolute right-[1.5%] top-10 z-0 hidden xl:block" aria-hidden="true">
+      SERVICES
+    </div>
+
+    <div class="max-w-[1440px] mx-auto relative z-10">
+      <!-- Section Heading -->
+      <div class="max-w-2xl mb-14 reveal">
+        <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-vMuted mb-3" data-translate="srv_kicker">
+          PRACTICE AREAS · SERVICE LINES
+        </div>
+        <h2 class="font-black uppercase text-3xl sm:text-5xl tracking-[-0.035em] leading-[0.98] text-vBlack" data-translate="srv_title">
+          THREE PILLARS.<br>COMPLETE EXECUTION.
+        </h2>
+      </div>
+
+      <!-- Interactive Service Line Selector Tabs (ZERO slashes) -->
+      <div class="flex flex-wrap border-b border-vBlack mb-12 reveal" role="tablist" aria-label="Service Lines">
+        <button type="button" role="tab" data-tab="overview"
+                class="srv-tab px-5 sm:px-7 py-4 text-xs font-extrabold uppercase tracking-[0.08em] border-b-2 border-vBlack text-vBlack transition-colors">
+          <span data-translate="tab_all">OVERVIEW</span>
+        </button>
+        <button type="button" role="tab" data-tab="advisory"
+                class="srv-tab px-5 sm:px-7 py-4 text-xs font-extrabold uppercase tracking-[0.08em] border-b-2 border-transparent text-vMuted hover:text-vBlack transition-colors">
+          <span class="font-mono mr-2">01</span><span data-translate="tab_advisory">PEOPLE ADVISORY SERVICES</span>
+        </button>
+        <button type="button" role="tab" data-tab="immigration"
+                class="srv-tab px-5 sm:px-7 py-4 text-xs font-extrabold uppercase tracking-[0.08em] border-b-2 border-transparent text-vMuted hover:text-vBlack transition-colors">
+          <span class="font-mono mr-2">02</span><span data-translate="tab_immigration">IMMIGRATION</span>
+        </button>
+        <button type="button" role="tab" data-tab="tax"
+                class="srv-tab px-5 sm:px-7 py-4 text-xs font-extrabold uppercase tracking-[0.08em] border-b-2 border-transparent text-vMuted hover:text-vBlack transition-colors">
+          <span class="font-mono mr-2">03</span><span data-translate="tab_tax">TAX</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Service Lines Content Container -->
+      <div id="service-panels" class="reveal">
+        <!-- OVERVIEW: 3-Column Editorial Pillars -->
+        <div id="panel-overview" class="srv-panel grid grid-cols-1 lg:grid-cols-3 gap-12">
+          <!-- 01 People Advisory Services (PAS) -->
+          <div class="border-t-2 border-vBlack pt-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.08em] text-vMuted mb-4">
+                <span>01 · PAS</span>
+                <span>CONSULTING</span>
+              </div>
+              <h3 class="font-black uppercase text-2xl tracking-[-0.02em] text-vBlack mb-3" data-translate="s1_title">PEOPLE ADVISORY SERVICES</h3>
+              <p class="text-sm text-vMuted leading-relaxed mb-6" data-translate="s1_desc">
+                Strategic business consulting, market entry guidance, and end-to-end executive relocation support in Spain.
+              </p>
+              <ul class="space-y-3 text-sm text-vInk border-t border-vLine pt-5">
+                <li class="flex gap-3"><span class="font-bold">—</span><span data-translate="s1_i1"><b>Business Consulting &amp; Strategy:</b> Entity structuring, market entry &amp; operational guidance for founders entering Spain</span></li>
+                <li class="flex gap-3"><span class="font-bold">—</span><span data-translate="s1_i2"><b>Relocation &amp; Expat Advisory:</b> End-to-end bureaucracy &amp; personal administrative management</span></li>
+                <li class="flex gap-3"><span class="font-bold">—</span><span data-translate="s1_i3"><b>Banking &amp; Rental Deposits:</b> Spanish banking setup, rental deposit management &amp; contract review</span></li>
+                <li class="flex gap-3"><span class="font-bold">—</span><span data-translate="s1_i4"><b>1:1 On-Site Accompaniment:</b> Personal representation at Spanish authorities</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="selectServiceTab('advisory')" class="mt-8 self-start text-xs font-extrabold uppercase tracking-[0.08em] text-vBlack v-link">
+              <span data-translate="btn_explore">EXPLORE SERVICE LINE</span> →
+            </button>
+          </div>
+
+          <!-- 02 Immigration -->
+          <div class="border-t border-vBlack pt-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.08em] text-vMuted mb-4">
+                <span>02 · MOBILITY</span>
+                <span>SPAIN</span>
+              </div>
+              <h3 class="font-black uppercase text-2xl tracking-[-0.02em] text-vBlack mb-3" data-translate="s2_title">IMMIGRATION</h3>
+              <p class="text-sm text-vMuted leading-relaxed mb-6" data-translate="s2_desc">
+                Complete residency, visa, and full-cycle TIE management for international professionals and families.
+              </p>
+              <ul class="space-y-3 text-sm text-vInk border-t border-vLine pt-5">
+                <li class="flex gap-3"><span class="font-bold">—</span><span data-translate="s2_i1"><b>Full-Cycle TIE Management:</b> End-to-end handling from application forms and government fee payment to biometric appointment accompaniment and final TIE card collection</span></li>
+                <li class="flex gap-3"><span class="font-bold">—</span><span data-translate="s2_i2"><b>NIE Registration:</b> Streamlined appointments for EU &amp; Non-EU nationals</span></li>
+                <li class="flex gap-3"><span class="font-bold">—</span><span data-translate="s2_i3"><b>Digital Nomad Visa:</b> Consulate &amp; in-country application routes</span></li>
+                <li class="flex gap-3"><span class="font-bold">—</span><span data-translate="s2_i4"><b>Non-Lucrative Visa (NLV):</b> Full eligibility review, application &amp; renewals</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="selectServiceTab('immigration')" class="mt-8 self-start text-xs font-extrabold uppercase tracking-[0.08em] text-vBlack v-link">
+              <span data-translate="btn_explore">EXPLORE SERVICE LINE</span> →
+            </button>
+          </div>
+
+          <!-- 03 Tax -->
+          <div class="border-t border-vBlack pt-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.08em] text-vMuted mb-4">
+                <span>03 · FISCAL</span>
+                <span>COMPLIANCE</span>
+              </div>
+              <h3 class="font-black uppercase text-2xl tracking-[-0.02em] text-vBlack mb-3" data-translate="s3_title">TAX</h3>
+              <p class="text-sm text-vMuted leading-relaxed mb-6" data-translate="s3_desc">
+                Focused personal and freelancer taxation: Beckham Law requests, IRPF filings, Autónomo compliance, and accounting.
+              </p>
+              <ul class="space-y-3 text-sm text-vInk border-t border-vLine pt-5">
+                <li class="flex gap-3"><span class="font-bold">—</span><span data-translate="s3_i0"><b>Beckham Law Request:</b> Full eligibility assessment, Modelo 149 filing &amp; tax regime structuring</span></li>
+                <li class="flex gap-3"><span class="font-bold">—</span><span data-translate="s3_i1"><b>IRPF Annual Filings:</b> Income Tax returns, cross-border optimization &amp; regional deductions</span></li>
+                <li class="flex gap-3"><span class="font-bold">—</span><span data-translate="s3_i2"><b>Autónomo &amp; Accounting:</b> Registration, quarterly filings, bookkeeping &amp; monthly support</span></li>
+                <li class="flex gap-3"><span class="font-bold">—</span><span data-translate="s3_i4"><b>Andalusia 2026 Deductions:</b> 15% Sports &amp; Health, 15% Pet Healthcare, 15% Renting (&lt;35 or &gt;65) &amp; Education</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="selectServiceTab('tax')" class="mt-8 self-start text-xs font-extrabold uppercase tracking-[0.08em] text-vBlack v-link">
+              <span data-translate="btn_explore">EXPLORE SERVICE LINE</span> →
+            </button>
+          </div>
+        </div>
+
+        <!-- DETAIL PANEL 01: PEOPLE ADVISORY SERVICES (PAS) -->
+        <div id="panel-advisory" class="srv-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-5">
+            <div class="text-xs font-bold uppercase tracking-[0.12em] text-vMuted mb-3">01 · PAS</div>
+            <h3 class="font-black uppercase text-3xl sm:text-4xl tracking-[-0.03em] text-vBlack mb-5" data-translate="s1_title">PEOPLE ADVISORY SERVICES</h3>
+            <p class="text-sm sm:text-base text-vMuted leading-relaxed mb-8">
+              Designed for founders, executives, and internationally mobile professionals. We combine strategic business consulting with hands-on Spanish administrative execution so you operate with clarity from day one.
+            </p>
+            <a href="https://calendly.com/hello-cresvance/new-meeting" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-3 bg-vBlack text-vWhite hover:bg-vInk px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.08em] transition-colors">
+              <span data-translate="btn_book">FREE CONSULTATION</span> →
+            </a>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div class="border-t border-vBlack pt-5">
+              <div class="font-mono text-[11px] font-bold text-vMuted mb-2">01.A</div>
+              <h4 class="font-extrabold uppercase text-sm text-vBlack mb-2">Business Consulting &amp; Strategy</h4>
+              <p class="text-sm text-vMuted leading-relaxed">Strategic guidance on entity structuring, Spanish market entry, and operational compliance for international founders and companies.</p>
+            </div>
+            <div class="border-t border-vBlack pt-5">
+              <div class="font-mono text-[11px] font-bold text-vMuted mb-2">01.B</div>
+              <h4 class="font-extrabold uppercase text-sm text-vBlack mb-2">Relocation &amp; Expat Advisory</h4>
+              <p class="text-sm text-vMuted leading-relaxed">End-to-end bureaucracy management covering registrations, certificates, and local administrative onboarding.</p>
+            </div>
+            <div class="border-t border-vBlack pt-5">
+              <div class="font-mono text-[11px] font-bold text-vMuted mb-2">01.C</div>
+              <h4 class="font-extrabold uppercase text-sm text-vBlack mb-2">Banking &amp; Local Setup</h4>
+              <p class="text-sm text-vMuted leading-relaxed">Spanish banking recommendations and account setup, plus proactive digital notification tracking.</p>
+            </div>
+            <div class="border-t border-vBlack pt-5">
+              <div class="font-mono text-[11px] font-bold text-vMuted mb-2">01.D</div>
+              <h4 class="font-extrabold uppercase text-sm text-vBlack mb-2">Rental Deposit &amp; Contracts</h4>
+              <p class="text-sm text-vMuted leading-relaxed">Rental deposit management, local contract guidance, and 1:1 on-site accompaniment at Spanish authorities.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- DETAIL PANEL 02: IMMIGRATION -->
+        <div id="panel-immigration" class="srv-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-5">
+            <div class="text-xs font-bold uppercase tracking-[0.12em] text-vMuted mb-3">02 · IMMIGRATION</div>
+            <h3 class="font-black uppercase text-3xl sm:text-4xl tracking-[-0.03em] text-vBlack mb-5" data-translate="s2_title">IMMIGRATION</h3>
+            <p class="text-sm sm:text-base text-vMuted leading-relaxed mb-8">
+              We manage the full residency lifecycle in Spain—eliminating administrative friction and representing you directly before Spanish immigration authorities.
+            </p>
+            <a href="https://calendly.com/hello-cresvance/new-meeting" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-3 bg-vBlack text-vWhite hover:bg-vInk px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.08em] transition-colors">
+              <span data-translate="btn_book">FREE CONSULTATION</span> →
+            </a>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div class="border-t-2 border-vBlack pt-5 sm:col-span-2 bg-vGrey p-6">
+              <div class="font-mono text-[11px] font-bold text-vBlack mb-2">02.A · FULL LIFECYCLE</div>
+              <h4 class="font-black uppercase text-base text-vBlack mb-2">Full-Cycle TIE Management</h4>
+              <p class="text-sm text-vMuted leading-relaxed">We manage the entire TIE lifecycle from start to finish: preparation of official application forms, government fee payment processing, document verification, biometric appointment accompaniment at the police station, and scheduling through to your final TIE card collection.</p>
+            </div>
+            <div class="border-t border-vBlack pt-5">
+              <div class="font-mono text-[11px] font-bold text-vMuted mb-2">02.B</div>
+              <h4 class="font-extrabold uppercase text-sm text-vBlack mb-2">NIE EU &amp; Non-EU</h4>
+              <p class="text-sm text-vMuted leading-relaxed">Fast-tracked NIE applications and EU residency certificates with full preparation and in-person representation.</p>
+            </div>
+            <div class="border-t border-vBlack pt-5">
+              <div class="font-mono text-[11px] font-bold text-vMuted mb-2">02.C</div>
+              <h4 class="font-extrabold uppercase text-sm text-vBlack mb-2">Digital Nomad Visa &amp; NLV</h4>
+              <p class="text-sm text-vMuted leading-relaxed">Consulate or in-country Digital Nomad Visa applications, Non-Lucrative Visas (NLV), and proactive renewal management.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- DETAIL PANEL 03: TAX -->
+        <div id="panel-tax" class="srv-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-5">
+            <div class="text-xs font-bold uppercase tracking-[0.12em] text-vMuted mb-3">03 · TAX</div>
+            <h3 class="font-black uppercase text-3xl sm:text-4xl tracking-[-0.03em] text-vBlack mb-5" data-translate="s3_title">TAX</h3>
+            <p class="text-sm sm:text-base text-vMuted leading-relaxed mb-8">
+              Specialized tax compliance for expatriates and independent professionals in Spain—covering Beckham Law requests, IRPF filings, Autónomo management, and structured accounting.
+            </p>
+            <a href="#nomad" class="inline-flex items-center gap-3 bg-vBlack text-vWhite hover:bg-vInk px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.08em] transition-colors">
+              <span data-translate="calc_badge">BECKHAM LAW ESTIMATOR</span> →
+            </a>
+          </div>
+          <div class="lg:col-span-7 space-y-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="border-t-2 border-vBlack pt-5 bg-vGrey p-5">
+                <div class="font-mono text-[11px] font-bold text-vBlack mb-2">03.A · SPECIAL REGIME</div>
+                <h4 class="font-extrabold uppercase text-sm text-vBlack mb-2">Beckham Law Request</h4>
+                <p class="text-sm text-vMuted leading-relaxed">Complete eligibility verification, Modelo 149 application filing, and ongoing compliance under Spain's special inbound tax regime.</p>
+              </div>
+              <div class="border-t border-vBlack pt-5 p-1">
+                <div class="font-mono text-[11px] font-bold text-vMuted mb-2">03.B</div>
+                <h4 class="font-extrabold uppercase text-sm text-vBlack mb-2">IRPF Annual Filings</h4>
+                <p class="text-sm text-vMuted leading-relaxed">Annual Income Tax returns, cross-border optimization, and prior-year tax reviews.</p>
+              </div>
+              <div class="border-t border-vBlack pt-5 p-1">
+                <div class="font-mono text-[11px] font-bold text-vMuted mb-2">03.C</div>
+                <h4 class="font-extrabold uppercase text-sm text-vBlack mb-2">Autónomo Management</h4>
+                <p class="text-sm text-vMuted leading-relaxed">Registration with Hacienda &amp; Social Security, quarterly filings, and ongoing compliance.</p>
+              </div>
+              <div class="border-t border-vBlack pt-5 p-1">
+                <div class="font-mono text-[11px] font-bold text-vMuted mb-2">03.D</div>
+                <h4 class="font-extrabold uppercase text-sm text-vBlack mb-2">Monthly Accounting</h4>
+                <p class="text-sm text-vMuted leading-relaxed">Professional bookkeeping, compliant invoicing setup, and monthly financial support.</p>
+              </div>
+            </div>
+
+            <!-- Andalusia 2026 Regional Tax Deductions Strip -->
+            <div class="bg-vGrey border-t-2 border-vBlack p-6">
+              <div class="text-[11px] font-extrabold uppercase tracking-[0.1em] text-vBlack mb-4">ANDALUSIA 2026 TAX DEDUCTIONS</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+                <div>
+                  <div class="font-black text-xl text-vBlack">15%</div>
+                  <div class="font-bold uppercase text-vInk mt-0.5">Sports &amp; Health</div>
+                  <div class="text-vMuted mt-0.5">Gym fees &amp; sports memberships</div>
+                </div>
+                <div>
+                  <div class="font-black text-xl text-vBlack">15%</div>
+                  <div class="font-bold uppercase text-vInk mt-0.5">Pet Healthcare</div>
+                  <div class="text-vMuted mt-0.5">Preventive veterinary care</div>
+                </div>
+                <div>
+                  <div class="font-black text-xl text-vBlack">15%</div>
+                  <div class="font-bold uppercase text-vInk mt-0.5">Renting</div>
+                  <div class="text-vMuted mt-0.5">Residents under 35 or over 65</div>
+                </div>
+                <div>
+                  <div class="font-black text-xl text-vBlack">EDU</div>
+                  <div class="font-bold uppercase text-vInk mt-0.5">Education</div>
+                  <div class="text-vMuted mt-0.5">Language classes &amp; textbooks</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. DIGITAL NOMAD VISA & BECKHAM LAW ESTIMATOR (PURE BLACK #000000)    -->
+  <!-- ===================================================================== -->
+  <section id="nomad" class="relative bg-vBlack text-vWhite px-[5%] py-24 overflow-hidden">
+    <!-- Giant Subtle Vertical Watermark -->
+    <div class="volchok-watermark text-vDarkCard absolute right-[1.5%] top-10 z-0 hidden xl:block" aria-hidden="true">
+      BECKHAM
+    </div>
+
+    <div class="max-w-[1440px] mx-auto relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+
+        <!-- Left Column: Digital Nomad Visa & NLV Overview -->
+        <div class="lg:col-span-5 reveal">
+          <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-white/55 mb-3" data-translate="nomad_badge">
+            DIGITAL NOMAD VISA &amp; BECKHAM LAW · SPAIN
+          </div>
+          <h2 class="font-black uppercase text-4xl sm:text-5xl tracking-[-0.035em] leading-[0.96] mb-6" data-translate="nomad_title">
+            LIVE &amp; WORK IN SPAIN.<br>OPTIMIZED.
+          </h2>
+          <p class="text-sm sm:text-base text-white/70 leading-relaxed mb-8" data-translate="nomad_desc">
+            Whether applying from your home consulate abroad or switching status from within Spain, we manage your Digital Nomad Visa or Non-Lucrative Visa (NLV) alongside your fiscal structuring.
+          </p>
+
+          <div class="space-y-4 border-t border-white/15 pt-6 text-sm text-white/80">
+            <div class="flex gap-3">
+              <span class="font-mono text-white/45">01</span>
+              <span data-translate="nomad_p1"><strong class="text-vWhite">Consulate or In-Country:</strong> Full coordination abroad or directly inside Spain.</span>
+            </div>
+            <div class="flex gap-3">
+              <span class="font-mono text-white/45">02</span>
+              <span data-translate="nomad_p2"><strong class="text-vWhite">Full-Cycle TIE Included:</strong> From application forms and government fee payment to biometrics and final card collection.</span>
+            </div>
+            <div class="flex gap-3">
+              <span class="font-mono text-white/45">03</span>
+              <span data-translate="nomad_p3"><strong class="text-vWhite">Beckham Law Request:</strong> Eligibility review and Modelo 149 application management.</span>
+            </div>
+          </div>
+
+          <div class="mt-10 flex flex-col sm:flex-row gap-3">
+            <a href="https://calendly.com/hello-cresvance/new-meeting" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 bg-vWhite text-vBlack hover:bg-vGrey px-6 py-4 text-xs font-extrabold uppercase tracking-[0.08em] transition-colors">
+              <span data-translate="cta_elig">FREE ELIGIBILITY CHECK</span> →
+            </a>
+            <a href="https://api.whatsapp.com/send/?phone=34602593904&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 border border-white/40 text-vWhite hover:bg-vWhite hover:text-vBlack px-6 py-4 text-xs font-extrabold uppercase tracking-[0.08em] transition-colors">
+              <i class="fab fa-whatsapp"></i>
+              <span>WHATSAPP</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Beckham Law vs Standard IRPF Estimator -->
+        <div class="lg:col-span-7 reveal">
+          <div class="bg-vDarkCard border border-white/20 p-6 sm:p-10">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-[0.1em] text-white/50 mb-2">
+              <span data-translate="calc_badge">BECKHAM LAW VS. STANDARD IRPF ESTIMATOR</span>
+              <span>24% FLAT RATE</span>
+            </div>
+            <h3 class="font-black uppercase text-2xl sm:text-3xl tracking-[-0.02em] mb-8" data-translate="calc_title">
+              ESTIMATE YOUR FISCAL POSITION
+            </h3>
+
+            <!-- Income Slider (€40,000 to €300,000) -->
+            <div class="mb-9">
+              <div class="flex items-baseline justify-between mb-3">
+                <label for="income-slider" class="text-[11px] font-bold uppercase tracking-[0.08em] text-white/60" data-translate="calc_income">
+                  GROSS ANNUAL INCOME
+                </label>
+                <span id="income-display" class="font-mono font-bold text-3xl sm:text-4xl text-vWhite">€100,000</span>
+              </div>
+              <input id="income-slider" type="range" min="40000" max="300000" step="5000" value="100000" class="bw-slider">
+              <div class="flex justify-between font-mono text-[10px] text-white/40 mt-2">
+                <span>€40,000</span>
+                <span>€150,000</span>
+                <span>€300,000</span>
+              </div>
+            </div>
+
+            <!-- Animated Comparison Bars -->
+            <div class="space-y-5 mb-9">
+              <div>
+                <div class="flex justify-between font-mono text-xs uppercase mb-2">
+                  <span class="text-white/60" data-translate="calc_std">STANDARD IRPF (EST.)</span>
+                  <span id="std-tax-val" class="font-bold">€35,902 PER YEAR</span>
+                </div>
+                <div class="w-full h-2.5 bg-white/10">
+                  <div id="std-tax-bar" class="h-full bg-white/40 transition-all duration-300" style="width: 100%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between font-mono text-xs uppercase mb-2">
+                  <span class="text-vWhite font-semibold" data-translate="calc_beckham">BECKHAM LAW (24% FLAT)</span>
+                  <span id="beckham-tax-val" class="font-bold text-vWhite">€24,000 PER YEAR</span>
+                </div>
+                <div class="w-full h-2.5 bg-white/10">
+                  <div id="beckham-tax-bar" class="h-full bg-vWhite transition-all duration-300" style="width: 67%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Savings Output -->
+            <div class="grid grid-cols-2 gap-6 border-t border-white/15 pt-6 mb-8">
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-[0.1em] text-white/50 mb-1" data-translate="calc_annual">ESTIMATED ANNUAL SAVINGS</div>
+                <div id="annual-savings-val" class="font-mono font-bold text-2xl sm:text-3xl text-vWhite">€11,902</div>
+              </div>
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-[0.1em] text-white/50 mb-1" data-translate="calc_six">ESTIMATED 6-YEAR SAVINGS</div>
+                <div id="six-year-savings-val" class="font-mono font-bold text-2xl sm:text-3xl text-vWhite">€71,412</div>
+              </div>
+            </div>
+
+            <!-- MANDATORY CLEAR DISCLAIMER -->
+            <div class="border-l-2 border-vWhite bg-white/5 p-4 sm:p-5">
+              <p class="text-xs sm:text-[13px] font-semibold text-white/90 leading-relaxed" data-translate="calc_disclaimer">
+                This calculator is strictly estimative and for informational purposes only. Every individual's tax situation, regional rates, and deductions differ. Book a consultation for a tailored fiscal analysis.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. ORGANIZED & COMPACT REVIEWS SECTION (3 DEFAULT + EXPANDABLE)       -->
+  <!-- ===================================================================== -->
+  <section id="reviews" class="relative bg-vGrey px-[5%] py-24 overflow-hidden">
+    <!-- Giant Vertical Watermark -->
+    <div class="volchok-watermark text-vWhite absolute right-[1.5%] top-10 z-0 hidden xl:block" aria-hidden="true">
+      REVIEWS
+    </div>
+
+    <div class="max-w-[1440px] mx-auto relative z-10">
+      <!-- Header + 5.0 Rating + Category Filters (ZERO slashes) -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 reveal">
+        <div>
+          <div class="flex items-baseline gap-3 mb-2">
+            <span class="font-black text-5xl sm:text-6xl tracking-[-0.04em] leading-none text-vBlack">5.0</span>
+            <span class="text-sm font-bold uppercase tracking-[0.08em] text-vMuted">OUT OF 5.0</span>
+            <span class="text-sm tracking-[0.2em] text-vBlack ml-2">★★★★★</span>
+          </div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.1em] text-vMuted" data-translate="rev_sub">
+            10 VERIFIED CLIENT REVIEWS
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-6 text-xs font-extrabold uppercase tracking-[0.08em]" role="group" aria-label="Filter reviews">
+          <button type="button" data-filter="all" class="rev-filter v-link active text-vBlack py-1" data-translate="f_all">ALL</button>
+          <button type="button" data-filter="taxation" class="rev-filter v-link text-vMuted hover:text-vBlack py-1" data-translate="f_tax">TAXATION</button>
+          <button type="button" data-filter="immigration" class="rev-filter v-link text-vMuted hover:text-vBlack py-1" data-translate="f_imm">IMMIGRATION</button>
+          <button type="button" data-filter="relocation" class="rev-filter v-link text-vMuted hover:text-vBlack py-1" data-translate="f_rel">RELOCATION</button>
+        </div>
+      </div>
+
+      <!-- 3-Column Editorial Reviews Grid (3 visible by default) -->
+      <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12 reveal">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Expand / Collapse Toggle Button -->
+      <div id="reviews-toggle-wrap" class="mt-14 flex justify-center reveal">
+        <button type="button" id="reviews-toggle-btn"
+                class="w-full sm:w-auto min-w-[300px] px-8 py-4 border border-vBlack bg-transparent text-vBlack hover:bg-vBlack hover:text-vWhite text-xs font-extrabold uppercase tracking-[0.08em] transition-colors">
+          [ + ] SHOW ALL REVIEWS (7 MORE)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. VOLCHOK-STYLE PURE BLACK (#000000) 3-COLUMN FOOTER (NO INSTAGRAM)  -->
+  <!-- ===================================================================== -->
+  <footer id="contact" class="bg-vBlack text-vWhite px-[5%] pt-20 pb-10">
+    <div class="max-w-[1440px] mx-auto">
+      <!-- Animated tagline -->
+      <div class="footer-tagline pb-14 mb-14 border-b border-vDarkLine" role="img" aria-label="Simplifying Spanish bureaucracy for you.">
+        <p class="font-black uppercase tracking-[-0.035em] leading-[1] text-[clamp(2.1rem,7.2vw,6.2rem)] mb-8" aria-hidden="true">
+          <span class="ft-word"><span class="ft-shimmer" style="--i:0">Simplifying</span></span><span class="ft-word"><span style="--i:1">Spanish</span></span><br class="hidden sm:block"><span class="ft-word"><span class="ft-strike" style="--i:2">bureaucracy</span></span><span class="ft-word"><span style="--i:3">for</span></span><span class="ft-word"><span style="--i:4">you<span class="ft-dot">.</span></span></span>
+        </p>
+        <div class="ft-rule w-24" aria-hidden="true"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pb-16">
+
+        <!-- Col 1: Practice Links -->
+        <div class="space-y-4">
+          <div class="space-y-3 text-xs font-extrabold uppercase tracking-[0.06em]">
+            <a href="#services" onclick="selectServiceTab('advisory')" class="block text-vWhite hover:opacity-65 transition-opacity" data-translate="tab_advisory">PEOPLE ADVISORY SERVICES</a>
+            <a href="#services" onclick="selectServiceTab('immigration')" class="block text-vWhite hover:opacity-65 transition-opacity" data-translate="tab_immigration">IMMIGRATION</a>
+            <a href="#services" onclick="selectServiceTab('tax')" class="block text-vWhite hover:opacity-65 transition-opacity" data-translate="tab_tax">TAX</a>
+            <a href="#reviews" class="block text-vWhite hover:opacity-65 transition-opacity" data-translate="nav_reviews">REVIEWS</a>
+          </div>
+        </div>
+
+        <!-- Col 2: Direct Contact -->
+        <div class="space-y-3 text-xs font-extrabold uppercase tracking-[0.06em]">
+          <div class="text-[11px] text-white/45 mb-4" data-translate="nav_contact">CONTACT</div>
+          <a href="mailto:hello@cresvance.com" class="block hover:opacity-65 transition-opacity">HELLO@CRESVANCE.COM</a>
+          <a href="tel:+34602593904" class="block hover:opacity-65 transition-opacity">+34 602 593 904</a>
+          <p class="text-white/50 font-normal normal-case tracking-normal pt-1 leading-relaxed">
+            C. Martínez de la Rosa, 132, 4-G<br>29010 Málaga, España
+          </p>
+        </div>
+
+        <!-- Col 3: Social (ONLY LinkedIn, WhatsApp, Email — NO Instagram) -->
+        <div class="space-y-3 text-xs font-extrabold uppercase tracking-[0.06em]">
+          <div class="text-[11px] text-white/45 mb-4">SOCIAL</div>
+          <div class="flex flex-col space-y-2.5">
+            <a href="https://www.linkedin.com/company/cresvance" target="_blank" rel="noopener noreferrer" class="hover:opacity-65 transition-opacity">LINKEDIN</a>
+            <a href="https://api.whatsapp.com/send/?phone=34602593904" target="_blank" rel="noopener noreferrer" class="hover:opacity-65 transition-opacity">WHATSAPP</a>
+            <a href="mailto:hello@cresvance.com" class="hover:opacity-65 transition-opacity">EMAIL</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Legal Bar -->
+      <div class="pt-8 border-t border-vDarkLine flex flex-col md:flex-row md:items-center justify-between gap-4 text-[11px] font-bold uppercase tracking-[0.06em] text-white/45">
+        <div>© 2026 CRESVANCE &amp; PARTNERS</div>
+        <div class="flex flex-wrap gap-x-5 gap-y-1">
+          <a href="privacy-policy.html" class="hover:text-vWhite transition-colors">PRIVACY POLICY</a>
+          <a href="cookie-policy.html" class="hover:text-vWhite transition-colors">COOKIE POLICY</a>
+          <a href="aviso-legal.html" class="hover:text-vWhite transition-colors">TERMS OF SERVICE</a>
+        </div>
+        <div>EN · ES · DE · IT · FR</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 7. MINIMALIST MONOCHROME COOKIE BANNER                                -->
+  <!-- ===================================================================== -->
+  <div id="cookie-banner" role="dialog" aria-label="Cookie preferences" aria-modal="true"
+       class="hidden fixed bottom-5 left-5 right-5 sm:left-auto sm:right-6 sm:max-w-md bg-vBlack text-vWhite p-6 z-50 border border-white/25">
+    <div class="text-xs font-extrabold uppercase tracking-[0.08em] mb-2" data-translate="c_title">PRIVACY PREFERENCES</div>
+    <p class="text-xs text-white/65 leading-relaxed mb-4" data-translate="c_desc">
+      We use cookies to ensure you get the best experience on our website. Essential cookies remain active.
+    </p>
+    <div id="cookie-panel" class="hidden border-t border-white/15 pt-3 mb-4 space-y-2 text-[11px] font-bold uppercase">
+      <div class="flex justify-between">
+        <span data-translate="c_ess">ESSENTIAL COOKIES</span>
+        <span>ACTIVE</span>
+      </div>
+      <div class="flex justify-between items-center">
+        <label for="analytics-cb" data-translate="c_ana">ANALYTICS COOKIES</label>
+        <input type="checkbox" id="analytics-cb" checked class="accent-vWhite">
+      </div>
+      <div class="flex justify-between items-center">
+        <label for="marketing-cb" data-translate="c_mkt">MARKETING COOKIES</label>
+        <input type="checkbox" id="marketing-cb" class="accent-vWhite">
+      </div>
+    </div>
+    <div class="grid grid-cols-3 gap-2 text-[10px] font-extrabold uppercase tracking-[0.06em]">
+      <button type="button" onclick="saveCookies('all')" class="py-2.5 bg-vWhite text-vBlack hover:opacity-85" data-translate="c_acc">ACCEPT ALL</button>
+      <button type="button" onclick="saveCookies('reject')" class="py-2.5 border border-white/35 text-vWhite hover:bg-vWhite hover:text-vBlack" data-translate="c_rej">REJECT ALL</button>
+      <button type="button" id="c-custom" onclick="customCookies()" class="py-2.5 border border-white/35 text-vWhite hover:bg-vWhite hover:text-vBlack" data-translate="c_cus">CUSTOMIZE</button>
     </div>
   </div>
-  <div class="legal">
-    <div class="legal-links"><a href="privacy-policy.html">Privacy Policy</a><a href="cookie-policy.html">Cookie Policy</a><a href="aviso-legal.html">Terms of Service</a></div>
-    <div class="bottom"><p>© 2026 Cresvance &amp; Associates. All rights reserved.<br>C. Martínez de la Rosa, 132, 4-G · 29010 Málaga, Andalucía, España</p><span>EN · DE · ES · FR · IT</span></div>
-  </div>
-</footer>
 
-<div id="cookie-banner" role="dialog" aria-label="Cookie preferences" aria-modal="true">
-  <h4 data-translate="c_title">Privacy Preferences</h4>
-  <p data-translate="c_desc">We use cookies to ensure you get the best experience on our website. Some are essential and cannot be disabled. You may choose which optional cookies to accept.</p>
-  <div id="cookie-panel">
-    <div class="set"><span data-translate="c_ess">Essential Cookies</span><b data-translate="c_always">Always Active</b></div>
-    <div class="set"><span data-translate="c_ana">Analytics Cookies</span><input type="checkbox" id="analytics-cb" checked></div>
-    <div class="set"><span data-translate="c_mkt">Marketing Cookies</span><input type="checkbox" id="marketing-cb"></div>
-  </div>
-  <div class="cbtns">
-    <button class="cb p" onclick="saveCookies('all')" data-translate="c_acc">Accept All</button>
-    <button class="cb" onclick="saveCookies('reject')" data-translate="c_rej">Reject All</button>
-    <button class="cb" id="c-custom" onclick="customCookies()" data-translate="c_cus">Customize</button>
-  </div>
-</div>
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT ENGINE                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. 5-LANGUAGE TRANSLATION DICTIONARY (EN, ES, DE, IT, FR — ZERO SLASHES)
+    // -----------------------------------------------------------------------
+    const T = {
+      en: {
+        nav_immigration: "IMMIGRATION", nav_tax: "TAX", nav_reviews: "REVIEWS", nav_contact: "CONTACT",
+        dd_biz: "Business Consulting & Strategy", dd_reloc: "Relocation & Expat Advisory", dd_bank: "Banking & Local Setup", dd_rent: "Rental Deposit & Contracts",
+        dd_dnv: "Digital Nomad Visa", dd_nlv: "Non-Lucrative Visa", dd_tie: "Full-Cycle TIE Management", dd_nie: "NIE EU & Non-EU",
+        dd_beckham_req: "Beckham Law Request", dd_irpf: "IRPF Annual Filings", dd_autonomo: "Autónomo & Accounting", dd_andalusia: "Andalusia 2026 Deductions",
+        hero_kicker: "CRESVANCE & PARTNERS · SPAIN",
+        hero_title: "WE WALK WITH YOU<br>EVERY STEP<br>OF THE WAY.",
+        hero_subtitle: "Direct, personal advice for expats in Spain. Professional experience and in-person support for your peace of mind.",
+        btn_book: "FREE CONSULTATION", btn_whatsapp: "WHATSAPP",
+        footprint_label: "GLOBAL CLIENT FOOTPRINT · 15 COUNTRIES", footprint_active: "ACTIVE ADVISORY CORRIDOR",
+        stat_countries: "COUNTRIES ADVISED", stat_languages: "LANGUAGES SPOKEN", stat_personal: "PARTNER-LED ON-SITE EXECUTION",
+        srv_kicker: "PRACTICE AREAS · SERVICE LINES", srv_title: "THREE PILLARS.<br>COMPLETE EXECUTION.",
+        tab_all: "OVERVIEW", tab_advisory: "PEOPLE ADVISORY SERVICES", tab_immigration: "IMMIGRATION", tab_tax: "TAX",
+        s1_title: "PEOPLE ADVISORY SERVICES", s1_desc: "Strategic business consulting, market entry guidance, and end-to-end executive relocation support in Spain.",
+        s1_i1: "<b>Business Consulting &amp; Strategy:</b> Entity structuring, market entry &amp; operational guidance for founders entering Spain",
+        s1_i2: "<b>Relocation &amp; Expat Advisory:</b> End-to-end bureaucracy &amp; personal administrative management",
+        s1_i3: "<b>Banking &amp; Rental Deposits:</b> Spanish banking setup, rental deposit management &amp; contract review",
+        s1_i4: "<b>1:1 On-Site Accompaniment:</b> Personal representation at Spanish authorities",
+        s2_title: "IMMIGRATION", s2_desc: "Complete residency, visa, and full-cycle TIE management for international professionals and families.",
+        s2_i1: "<b>Full-Cycle TIE Management:</b> End-to-end handling from application forms and government fee payment to biometric appointment accompaniment and final TIE card collection",
+        s2_i2: "<b>NIE Registration:</b> Streamlined appointments for EU &amp; Non-EU nationals",
+        s2_i3: "<b>Digital Nomad Visa:</b> Consulate &amp; in-country application routes",
+        s2_i4: "<b>Non-Lucrative Visa (NLV):</b> Full eligibility review, application &amp; renewals",
+        s3_title: "TAX", s3_desc: "Focused personal and freelancer taxation: Beckham Law requests, IRPF filings, Autónomo compliance, and accounting.",
+        s3_i0: "<b>Beckham Law Request:</b> Full eligibility assessment, Modelo 149 filing &amp; tax regime structuring",
+        s3_i1: "<b>IRPF Annual Filings:</b> Income Tax returns, cross-border optimization &amp; regional deductions",
+        s3_i2: "<b>Autónomo &amp; Accounting:</b> Registration, quarterly filings, bookkeeping &amp; monthly support",
+        s3_i4: "<b>Andalusia 2026 Deductions:</b> 15% Sports &amp; Health, 15% Pet Healthcare, 15% Renting (&lt;35 or &gt;65) &amp; Education",
+        btn_explore: "EXPLORE SERVICE LINE",
+        nomad_badge: "DIGITAL NOMAD VISA & BECKHAM LAW · SPAIN", nomad_title: "LIVE & WORK IN SPAIN.<br>OPTIMIZED.",
+        nomad_desc: "Whether applying from your home consulate abroad or switching status from within Spain, we manage your Digital Nomad Visa or Non-Lucrative Visa (NLV) alongside your fiscal structuring.",
+        nomad_p1: "<strong class='text-vWhite'>Consulate or In-Country:</strong> Full coordination abroad or directly inside Spain.",
+        nomad_p2: "<strong class='text-vWhite'>Full-Cycle TIE Included:</strong> From application forms and government fee payment to biometrics and final card collection.",
+        nomad_p3: "<strong class='text-vWhite'>Beckham Law Request:</strong> Eligibility review and Modelo 149 application management.",
+        cta_elig: "FREE ELIGIBILITY CHECK",
+        calc_badge: "BECKHAM LAW VS. STANDARD IRPF ESTIMATOR", calc_title: "ESTIMATE YOUR FISCAL POSITION",
+        calc_income: "GROSS ANNUAL INCOME", calc_std: "STANDARD IRPF (EST.)", calc_beckham: "BECKHAM LAW (24% FLAT)",
+        calc_annual: "ESTIMATED ANNUAL SAVINGS", calc_six: "ESTIMATED 6-YEAR SAVINGS",
+        calc_disclaimer: "This calculator is strictly estimative and for informational purposes only. Every individual's tax situation, regional rates, and deductions differ. Book a consultation for a tailored fiscal analysis.",
+        rev_sub: "10 VERIFIED CLIENT REVIEWS", f_all: "ALL", f_tax: "TAXATION", f_imm: "IMMIGRATION", f_rel: "RELOCATION",
+        btn_show_more: "[ + ] SHOW ALL REVIEWS (7 MORE)", btn_collapse: "[ − ] COLLAPSE REVIEWS",
+        c_title: "PRIVACY PREFERENCES", c_desc: "We use cookies to ensure you get the best experience on our website. Essential cookies remain active.",
+        c_ess: "ESSENTIAL COOKIES", c_ana: "ANALYTICS COOKIES", c_mkt: "MARKETING COOKIES",
+        c_acc: "ACCEPT ALL", c_rej: "REJECT ALL", c_cus: "CUSTOMIZE", c_save: "SAVE"
+      },
+      es: {
+        nav_immigration: "INMIGRACIÓN", nav_tax: "FISCAL", nav_reviews: "RESEÑAS", nav_contact: "CONTACTO",
+        dd_biz: "Consultoría y Estrategia de Negocios", dd_reloc: "Reubicación y Asesoría Expat", dd_bank: "Banca y Configuración Local", dd_rent: "Fianzas y Contratos de Alquiler",
+        dd_dnv: "Visa Nómada Digital", dd_nlv: "Visa No Lucrativa", dd_tie: "Gestión Integral de TIE", dd_nie: "NIE UE y No-UE",
+        dd_beckham_req: "Solicitud Ley Beckham", dd_irpf: "Declaración Anual IRPF", dd_autonomo: "Autónomos y Contabilidad", dd_andalusia: "Deducciones Andalucía 2026",
+        hero_kicker: "CRESVANCE & PARTNERS · ESPAÑA",
+        hero_title: "TE ACOMPAÑAMOS<br>EN CADA PASO.",
+        hero_subtitle: "Asesoramiento directo y personal para expatriados en España. Experiencia profesional y apoyo presencial para tu tranquilidad.",
+        btn_book: "CONSULTA GRATUITA", btn_whatsapp: "WHATSAPP",
+        footprint_label: "CLIENTES GLOBALES · 15 PAÍSES", footprint_active: "CORREDOR ACTIVO DE ASESORÍA",
+        stat_countries: "PAÍSES ASESORADOS", stat_languages: "IDIOMAS HABLADOS", stat_personal: "EJECUCIÓN PRESENCIAL 1:1",
+        srv_kicker: "ÁREAS DE PRÁCTICA · LÍNEAS DE SERVICIO", srv_title: "TRES PILARES.<br>EJECUCIÓN TOTAL.",
+        tab_all: "RESUMEN", tab_advisory: "PEOPLE ADVISORY SERVICES", tab_immigration: "INMIGRACIÓN", tab_tax: "FISCAL",
+        s1_title: "PEOPLE ADVISORY SERVICES", s1_desc: "Consultoría estratégica de negocios, entrada al mercado y gestión integral de reubicación ejecutiva en España.",
+        s1_i1: "<b>Consultoría y Estrategia:</b> Estructuración empresarial, entrada al mercado y guía operativa en España",
+        s1_i2: "<b>Reubicación y Asesoría Expat:</b> Gestión integral de burocracia y trámites administrativos",
+        s1_i3: "<b>Banca y Fianzas de Alquiler:</b> Apertura bancaria, gestión de fianzas y revisión de contratos",
+        s1_i4: "<b>Acompañamiento Presencial 1:1:</b> Representación personal ante organismos españoles",
+        s2_title: "INMIGRACIÓN", s2_desc: "Residencia, visados y gestión integral de TIE para profesionales internacionales y familias.",
+        s2_i1: "<b>Gestión Integral de TIE:</b> Ciclo completo desde formularios y pago de government fee hasta cita de huellas y recogida final de la tarjeta TIE",
+        s2_i2: "<b>Registro de NIE:</b> Gestión ágil de citas para ciudadanos UE y No-UE",
+        s2_i3: "<b>Visa Nómada Digital:</b> Vía consular desde el extranjero o directamente desde España",
+        s2_i4: "<b>Visa No Lucrativa (NLV):</b> Evaluación completa, solicitud y renovaciones",
+        s3_title: "FISCAL", s3_desc: "Fiscalidad especializada: solicitud de Ley Beckham, IRPF, gestión de autónomos y contabilidad.",
+        s3_i0: "<b>Solicitud Ley Beckham:</b> Estudio de elegibilidad, presentación Modelo 149 y estructuración fiscal",
+        s3_i1: "<b>Declaración Anual IRPF:</b> Renta anual, optimización internacional y deducciones regionales",
+        s3_i2: "<b>Autónomos y Contabilidad:</b> Alta, declaraciones trimestrales, contabilidad y soporte mensual",
+        s3_i4: "<b>Deducciones Andalucía 2026:</b> 15% Deporte y Salud, 15% Veterinario, 15% Alquiler (&lt;35 o &gt;65) y Educación",
+        btn_explore: "EXPLORAR LÍNEA",
+        nomad_badge: "VISA NÓMADA DIGITAL Y LEY BECKHAM · ESPAÑA", nomad_title: "VIVE Y TRABAJA EN ESPAÑA.<br>OPTIMIZADO.",
+        nomad_desc: "Tanto si aplicas desde tu consulado en el extranjero como desde España, gestionamos tu Visa Nómada Digital o NLV junto con tu planificación fiscal.",
+        nomad_p1: "<strong class='text-vWhite'>Consulado o en España:</strong> Coordinación completa en origen o en destino.",
+        nomad_p2: "<strong class='text-vWhite'>TIE Ciclo Completo:</strong> Desde formularios y government fee hasta huellas y recogida final.",
+        nomad_p3: "<strong class='text-vWhite'>Solicitud Ley Beckham:</strong> Revisión de elegibilidad y presentación del Modelo 149.",
+        cta_elig: "VERIFICACIÓN GRATUITA",
+        calc_badge: "ESTIMADOR LEY BECKHAM VS. IRPF ESTÁNDAR", calc_title: "ESTIMA TU POSICIÓN FISCAL",
+        calc_income: "INGRESOS BRUTOS ANUALES", calc_std: "IRPF ESTÁNDAR (EST.)", calc_beckham: "LEY BECKHAM (24% FIJO)",
+        calc_annual: "AHORRO ANUAL ESTIMADO", calc_six: "AHORRO EN 6 AÑOS (EST.)",
+        calc_disclaimer: "Esta calculadora es estrictamente estimativa y solo tiene fines informativos. La situación fiscal, los tramos autonómicos y las deducciones de cada individuo son diferentes. Reserva una consulta para un análisis fiscal a medida.",
+        rev_sub: "10 RESEÑAS VERIFICADAS", f_all: "TODAS", f_tax: "FISCALIDAD", f_imm: "INMIGRACIÓN", f_rel: "REUBICACIÓN",
+        btn_show_more: "[ + ] VER TODAS LAS RESEÑAS (7 MÁS)", btn_collapse: "[ − ] CONTRAER RESEÑAS",
+        c_title: "PREFERENCIAS DE PRIVACIDAD", c_desc: "Usamos cookies para mejorar tu experiencia. Las cookies esenciales permanecen activas.",
+        c_ess: "COOKIES ESENCIALES", c_ana: "COOKIES ANALÍTICAS", c_mkt: "COOKIES DE MARKETING",
+        c_acc: "ACEPTAR", c_rej: "RECHAZAR", c_cus: "AJUSTES", c_save: "GUARDAR"
+      },
+      de: {
+        nav_immigration: "IMMIGRATION", nav_tax: "STEUERN", nav_reviews: "BEWERTUNGEN", nav_contact: "KONTAKT",
+        dd_biz: "Unternehmensberatung & Strategie", dd_reloc: "Relocation & Expat-Beratung", dd_bank: "Banking & lokales Setup", dd_rent: "Mietkaution & Verträge",
+        dd_dnv: "Digitales Nomaden-Visum", dd_nlv: "Nicht-Erwerbs-Visum", dd_tie: "Full-Cycle TIE Management", dd_nie: "NIE EU & Nicht-EU",
+        dd_beckham_req: "Beckham-Gesetz Antrag", dd_irpf: "IRPF Einkommensteuer", dd_autonomo: "Autónomo & Buchhaltung", dd_andalusia: "Andalusien 2026 Abzüge",
+        hero_kicker: "CRESVANCE & PARTNERS · SPANIEN",
+        hero_title: "WIR BEGLEITEN DICH<br>BEI JEDEM<br>SCHRITT.",
+        hero_subtitle: "Direkte, persönliche Beratung für Expats in Spanien. Fachliche Erfahrung und Betreuung vor Ort für deine Sicherheit und Ruhe.",
+        btn_book: "KOSTENLOSE BERATUNG", btn_whatsapp: "WHATSAPP",
+        footprint_label: "GLOBALE PRÄSENZ · 15 LÄNDER", footprint_active: "AKTIVER BERATUNGSKORRIDOR",
+        stat_countries: "BERATENE LÄNDER", stat_languages: "GESPROCHENE SPRACHEN", stat_personal: "PERSÖNLICHE VOR-ORT-BETREUUNG",
+        srv_kicker: "PRAXISBEREICHE · SERVICE LINES", srv_title: "DREI SÄULEN.<br>VOLLE UMSETZUNG.",
+        tab_all: "ÜBERSICHT", tab_advisory: "PEOPLE ADVISORY SERVICES", tab_immigration: "IMMIGRATION", tab_tax: "STEUERN",
+        s1_title: "PEOPLE ADVISORY SERVICES", s1_desc: "Strategische Unternehmensberatung, Markteintritt und Executive Relocation in Spanien.",
+        s1_i1: "<b>Unternehmensberatung:</b> Strukturierung, Markteintritt &amp; operative Begleitung in Spanien",
+        s1_i2: "<b>Relocation &amp; Expat-Beratung:</b> Komplette Bürokratie- und Verwaltungsabwicklung",
+        s1_i3: "<b>Banking &amp; Mietkaution:</b> Kontoeröffnung, Mietkautionsverwaltung &amp; Vertragsprüfung",
+        s1_i4: "<b>1:1 Vor-Ort-Begleitung:</b> Persönliche Vertretung bei spanischen Behörden",
+        s2_title: "IMMIGRATION", s2_desc: "Aufenthalt, Visa und Full-Cycle TIE Management für internationale Fachkräfte.",
+        s2_i1: "<b>Full-Cycle TIE Management:</b> Kompletter Ablauf von Formularen und Government Fee Zahlung über Fingerabdrücke bis zur Kartenabholung",
+        s2_i2: "<b>NIE Registrierung:</b> Schnelle Termine für EU- &amp; Nicht-EU-Bürger",
+        s2_i3: "<b>Digitales Nomaden-Visum:</b> Konsulats- oder Inlandsantrag",
+        s2_i4: "<b>Nicht-Erwerbs-Visum (NLV):</b> Prüfung, Antragstellung &amp; Verlängerungen",
+        s3_title: "STEUERN", s3_desc: "Spezialisierte Besteuerung: Beckham-Gesetz Antrag, IRPF, Autónomo-Verwaltung und Buchhaltung.",
+        s3_i0: "<b>Beckham-Gesetz Antrag:</b> Vollständige Prüfung, Modelo 149 Antrag &amp; Steuerstrukturierung",
+        s3_i1: "<b>IRPF Einkommensteuer:</b> Jährliche Steuererklärung &amp; grenzüberschreitende Optimierung",
+        s3_i2: "<b>Autónomo &amp; Buchhaltung:</b> Anmeldung, Quartalsmeldungen &amp; monatliche Betreuung",
+        s3_i4: "<b>Andalusien 2026 Abzüge:</b> 15% Sport &amp; Gesundheit, 15% Tierarzt, 15% Miete (&lt;35 oder &gt;65) &amp; Bildung",
+        btn_explore: "BEREICH ENTDECKEN",
+        nomad_badge: "NOMADEN-VISUM & BECKHAM-GESETZ · SPANIEN", nomad_title: "LEBEN & ARBEITEN IN SPANIEN.<br>OPTIMIERT.",
+        nomad_desc: "Ob über das Konsulat im Heimatland oder direkt in Spanien: Wir begleiten Ihr Visum und Ihre steuerliche Strukturierung.",
+        nomad_p1: "<strong class='text-vWhite'>Konsulat oder Inland:</strong> Volle Koordination im Ausland oder in Spanien.",
+        nomad_p2: "<strong class='text-vWhite'>Full-Cycle TIE inklusive:</strong> Von Formularen und Government Fee bis zur Kartenabholung.",
+        nomad_p3: "<strong class='text-vWhite'>Beckham-Gesetz Antrag:</strong> Prüfung und Antragstellung (Modelo 149).",
+        cta_elig: "KOSTENLOSE PRÜFUNG",
+        calc_badge: "BECKHAM-GESETZ VS. STANDARD-IRPF RECHNER", calc_title: "STEUERPOSITION SCHÄTZEN",
+        calc_income: "JÄHRLICHES BRUTTOEINKOMMEN", calc_std: "STANDARD-IRPF (EST.)", calc_beckham: "BECKHAM-GESETZ (24%)",
+        calc_annual: "GESCHÄTZTE ERSPARNIS PRO JAHR", calc_six: "GESCHÄTZTE 6-JAHRES-ERSPARNIS",
+        calc_disclaimer: "Dieser Rechner dient ausschließlich der unverbindlichen Schätzung zu Informationszwecken. Die steuerliche Situation, regionale Sätze und Abzüge sind individuell verschieden. Buchen Sie eine Beratung für eine maßgeschneiderte Analyse.",
+        rev_sub: "10 VERIFIZIERTE BEWERTUNGEN", f_all: "ALLE", f_tax: "STEUERN", f_imm: "IMMIGRATION", f_rel: "RELOCATION",
+        btn_show_more: "[ + ] ALLE BEWERTUNGEN ZEIGEN (7 MEHR)", btn_collapse: "[ − ] WENIGER ZEIGEN",
+        c_title: "DATENSCHUTZ", c_desc: "Wir verwenden Cookies für das beste Erlebnis. Essenzielle Cookies bleiben aktiv.",
+        c_ess: "ESSENZIELLE COOKIES", c_ana: "ANALYTICS COOKIES", c_mkt: "MARKETING COOKIES",
+        c_acc: "ALLE", c_rej: "ABLEHNEN", c_cus: "ANPASSEN", c_save: "SPEICHERN"
+      },
+      it: {
+        nav_immigration: "IMMIGRAZIONE", nav_tax: "FISCALE", nav_reviews: "RECENSIONI", nav_contact: "CONTATTO",
+        dd_biz: "Consulenza Aziendale & Strategia", dd_reloc: "Relocation & Consulenza Expat", dd_bank: "Banche & Setup Locale", dd_rent: "Depositi & Contratti Affitto",
+        dd_dnv: "Visto Nomade Digitale", dd_nlv: "Visto Non Lucrativo", dd_tie: "Gestione Completa TIE", dd_nie: "NIE UE & Non-UE",
+        dd_beckham_req: "Richiesta Legge Beckham", dd_irpf: "Dichiarazione Annuale IRPF", dd_autonomo: "Autónomo & Contabilità", dd_andalusia: "Detrazioni Andalusia 2026",
+        hero_kicker: "CRESVANCE & PARTNERS · SPAGNA",
+        hero_title: "TI ACCOMPAGNIAMO<br>IN OGNI<br>PASSO.",
+        hero_subtitle: "Consulenza diretta e personale per expat in Spagna. Esperienza professionale e supporto in presenza per la tua tranquillità.",
+        btn_book: "CONSULENZA GRATUITA", btn_whatsapp: "WHATSAPP",
+        footprint_label: "CLIENTI GLOBALI · 15 PAESI", footprint_active: "CORRIDOIO ATTIVO DI CONSULENZA",
+        stat_countries: "PAESI SEGUITI", stat_languages: "LINGUE PARLATE", stat_personal: "SUPPORTO 1:1 IN LOCO",
+        srv_kicker: "AREE DI PRATICA · SERVICE LINES", srv_title: "TRE PILASTRI.<br>ESECUZIONE COMPLETA.",
+        tab_all: "PANORAMICA", tab_advisory: "PEOPLE ADVISORY SERVICES", tab_immigration: "IMMIGRAZIONE", tab_tax: "FISCALE",
+        s1_title: "PEOPLE ADVISORY SERVICES", s1_desc: "Consulenza aziendale strategica, ingresso nel mercato e gestione completa della relocation in Spagna.",
+        s1_i1: "<b>Consulenza &amp; Strategia:</b> Strutturazione societaria, ingresso nel mercato e supporto operativo",
+        s1_i2: "<b>Relocation &amp; Consulenza Expat:</b> Gestione burocratica e amministrativa completa",
+        s1_i3: "<b>Banche &amp; Depositi Affitto:</b> Apertura conti, gestione depositi cauzionali e contratti",
+        s1_i4: "<b>Accompagnamento 1:1:</b> Rappresentanza personale presso le autorità spagnole",
+        s2_title: "IMMIGRAZIONE", s2_desc: "Residenza, visti e gestione dell'intero ciclo TIE per professionisti e famiglie.",
+        s2_i1: "<b>Gestione Completa TIE:</b> Ciclo completo dai moduli e pagamento government fee fino alle impronte e al ritiro finale della carta",
+        s2_i2: "<b>Registrazione NIE:</b> Appuntamenti rapidi per cittadini UE e Non-UE",
+        s2_i3: "<b>Visto Nomade Digitale:</b> Procedura consolare o direttamente dalla Spagna",
+        s2_i4: "<b>Visto Non Lucrativo (NLV):</b> Verifica idoneità, domanda e rinnovi",
+        s3_title: "FISCALE", s3_desc: "Fiscalità mirata: richiesta Legge Beckham, IRPF, gestione Autónomo e contabilità.",
+        s3_i0: "<b>Richiesta Legge Beckham:</b> Verifica idoneità, presentazione Modelo 149 e strutturazione fiscale",
+        s3_i1: "<b>Dichiarazione IRPF:</b> Dichiarazione annuale dei redditi e ottimizzazione transfrontaliera",
+        s3_i2: "<b>Autónomo &amp; Contabilità:</b> Apertura, dichiarazioni trimestrali e supporto mensile",
+        s3_i4: "<b>Detrazioni Andalusia 2026:</b> 15% Sport &amp; Salute, 15% Veterinario, 15% Affitto (&lt;35 o &gt;65) &amp; Istruzione",
+        btn_explore: "ESPLORA SERVIZIO",
+        nomad_badge: "VISTO NOMADE & LEGGE BECKHAM · SPAGNA", nomad_title: "VIVI E LAVORA IN SPAGNA.<br>OTTIMIZZATO.",
+        nomad_desc: "Dal consolato all'estero o già in Spagna, gestiamo il tuo Visto Nomade Digitale o NLV insieme alla pianificazione fiscale.",
+        nomad_p1: "<strong class='text-vWhite'>Consolato o in Spagna:</strong> Coordinamento completo all'estero o in loco.",
+        nomad_p2: "<strong class='text-vWhite'>Ciclo TIE Completo:</strong> Dai moduli e government fee alle impronte fino al ritiro.",
+        nomad_p3: "<strong class='text-vWhite'>Richiesta Legge Beckham:</strong> Verifica idoneità e presentazione Modelo 149.",
+        cta_elig: "VERIFICA GRATUITA",
+        calc_badge: "SIMULATORE LEGGE BECKHAM VS. IRPF", calc_title: "STIMA LA TUA POSIZIONE FISCALE",
+        calc_income: "REDDITO ANNUO LORDO", calc_std: "IRPF STANDARD (STIMA)", calc_beckham: "LEGGE BECKHAM (24%)",
+        calc_annual: "RISPARMIO ANNUO STIMATO", calc_six: "RISPARMIO IN 6 ANNI (STIMA)",
+        calc_disclaimer: "Questo calcolatore è puramente estimativo e a solo scopo informativo. La situazione fiscale, le aliquote regionali e le detrazioni variano per ogni individuo. Prenota una consulenza per un'analisi su misura.",
+        rev_sub: "10 RECENSIONI VERIFICATE", f_all: "TUTTE", f_tax: "FISCALE", f_imm: "IMMIGRAZIONE", f_rel: "RELOCATION",
+        btn_show_more: "[ + ] MOSTRA TUTTE LE RECENSIONI (ALTRE 7)", btn_collapse: "[ − ] COMPRIMI RECENSIONI",
+        c_title: "PREFERENZE PRIVACY", c_desc: "Usiamo cookie per migliorare l'esperienza. I cookie essenziali restano attivi.",
+        c_ess: "COOKIE ESSENZIALI", c_ana: "COOKIE ANALITICI", c_mkt: "COOKIE MARKETING",
+        c_acc: "ACCETTA", c_rej: "RIFIUTA", c_cus: "GESTISCI", c_save: "SALVA"
+      },
+      fr: {
+        nav_immigration: "IMMIGRATION", nav_tax: "FISCALITÉ", nav_reviews: "AVIS", nav_contact: "CONTACT",
+        dd_biz: "Conseil Stratégique & Affaires", dd_reloc: "Relocation & Conseil Expat", dd_bank: "Banque & Installation Locale", dd_rent: "Dépôts & Contrats Locatifs",
+        dd_dnv: "Visa Nomade Numérique", dd_nlv: "Visa Non Lucratif", dd_tie: "Gestion Complète TIE", dd_nie: "NIE UE & Hors-UE",
+        dd_beckham_req: "Demande Loi Beckham", dd_irpf: "Déclarations Annuelles IRPF", dd_autonomo: "Autónomo & Comptabilité", dd_andalusia: "Déductions Andalousie 2026",
+        hero_kicker: "CRESVANCE & PARTNERS · ESPAGNE",
+        hero_title: "NOUS T'ACCOMPAGNONS<br>À CHAQUE<br>ÉTAPE.",
+        hero_subtitle: "Conseil direct et personnel pour les expatriés en Espagne. Expérience professionnelle et accompagnement en personne pour ta tranquillité.",
+        btn_book: "CONSULTATION GRATUITE", btn_whatsapp: "WHATSAPP",
+        footprint_label: "CLIENTS INTERNATIONAUX · 15 PAYS", footprint_active: "CORRIDOR DE CONSEIL ACTIF",
+        stat_countries: "PAYS ACCOMPAGNÉS", stat_languages: "LANGUES PARLÉES", stat_personal: "EXÉCUTION 1:1 SUR PLACE",
+        srv_kicker: "DOMAINES D'EXPERTISE · SERVICE LINES", srv_title: "TROIS PILIERS.<br>EXÉCUTION COMPLÈTE.",
+        tab_all: "APERÇU", tab_advisory: "PEOPLE ADVISORY SERVICES", tab_immigration: "IMMIGRATION", tab_tax: "FISCALITÉ",
+        s1_title: "PEOPLE ADVISORY SERVICES", s1_desc: "Conseil stratégique d'entreprise, entrée sur le marché et relocation complète en Espagne.",
+        s1_i1: "<b>Conseil &amp; Stratégie :</b> Structuration, implantation et accompagnement opérationnel",
+        s1_i2: "<b>Relocation &amp; Conseil Expat :</b> Gestion complète de la bureaucratie et des démarches",
+        s1_i3: "<b>Banque &amp; Dépôts Locatifs :</b> Ouverture bancaire, gestion des dépôts et contrats",
+        s1_i4: "<b>Accompagnement 1:1 :</b> Représentation personnelle auprès des autorités espagnoles",
+        s2_title: "IMMIGRATION", s2_desc: "Résidence, visas et gestion intégrale du cycle TIE pour professionnels et familles.",
+        s2_i1: "<b>Gestion Complète TIE :</b> Cycle intégral des formulaires et paiement du government fee jusqu'aux empreintes et au retrait final de la carte",
+        s2_i2: "<b>Enregistrement NIE :</b> Rendez-vous rapides pour ressortissants UE et Hors-UE",
+        s2_i3: "<b>Visa Nomade Numérique :</b> Voie consulaire ou directement depuis l'Espagne",
+        s2_i4: "<b>Visa Non Lucratif (NLV) :</b> Étude d'éligibilité, demande et renouvellements",
+        s3_title: "FISCALITÉ", s3_desc: "Fiscalité dédiée : demande Loi Beckham, IRPF, gestion Autónomo et comptabilité.",
+        s3_i0: "<b>Demande Loi Beckham :</b> Étude d'éligibilité, dépôt du Modelo 149 et structuration fiscale",
+        s3_i1: "<b>Déclarations IRPF :</b> Impôt sur le revenu et optimisation fiscale transfrontalière",
+        s3_i2: "<b>Autónomo &amp; Comptabilité :</b> Inscription, déclarations trimestrielles et support mensuel",
+        s3_i4: "<b>Déductions Andalousie 2026 :</b> 15% Sport &amp; Santé, 15% Vétérinaire, 15% Loyer (&lt;35 ou &gt;65) &amp; Éducation",
+        btn_explore: "EXPLORER LA LIGNE",
+        nomad_badge: "VISA NOMADE & LOI BECKHAM · ESPAGNE", nomad_title: "VIVRE & TRAVAILLER EN ESPAGNE.<br>OPTIMISÉ.",
+        nomad_desc: "Depuis votre consulat à l'étranger ou déjà en Espagne, nous gérons votre Visa Nomade ou NLV ainsi que votre structuration fiscale.",
+        nomad_p1: "<strong class='text-vWhite'>Consulat ou en Espagne :</strong> Coordination complète à distance ou sur place.",
+        nomad_p2: "<strong class='text-vWhite'>Cycle TIE Complet :</strong> Des formulaires et government fee aux empreintes et au retrait final.",
+        nomad_p3: "<strong class='text-vWhite'>Demande Loi Beckham :</strong> Étude d'éligibilité et dépôt du Modelo 149.",
+        cta_elig: "VÉRIFICATION GRATUITE",
+        calc_badge: "ESTIMATEUR LOI BECKHAM VS. IRPF", calc_title: "ESTIMEZ VOTRE POSITION FISCALE",
+        calc_income: "REVENU ANNUEL BRUT", calc_std: "IRPF STANDARD (EST.)", calc_beckham: "LOI BECKHAM (24%)",
+        calc_annual: "ÉCONOMIE ANNUELLE ESTIMÉE", calc_six: "ÉCONOMIE SUR 6 ANS (EST.)",
+        calc_disclaimer: "Ce calculateur est strictement estimatif et à titre informatif uniquement. La situation fiscale, les taux régionaux et les déductions de chaque individu diffèrent. Réservez une consultation pour une analyse sur mesure.",
+        rev_sub: "10 AVIS CLIENTS VÉRIFIÉS", f_all: "TOUS", f_tax: "FISCALITÉ", f_imm: "IMMIGRATION", f_rel: "RELOCATION",
+        btn_show_more: "[ + ] VOIR TOUS LES AVIS (7 DE PLUS)", btn_collapse: "[ − ] RÉDUIRE LES AVIS",
+        c_title: "CONFIDENTIALITÉ", c_desc: "Nous utilisons des cookies pour améliorer votre expérience. Les cookies essentiels restent actifs.",
+        c_ess: "COOKIES ESSENTIELS", c_ana: "COOKIES ANALYTIQUES", c_mkt: "COOKIES MARKETING",
+        c_acc: "ACCEPTER", c_rej: "REFUSER", c_cus: "GÉRER", c_save: "SAUVER"
+      }
+    };
 
-<script>
-const T={
-en:{nav_expertise:"Expertise",nav_nomad:"Nomad Visa",nav_contact:"Contact",
-hero_title:"We walk you <br><em>through it.</em>",hero_subtitle:"Direct and personal advisory for expats in Spain. Professional expertise and on-site support for your peace of mind.",
-btn_consultation:"Free Consultation",btn_whatsapp:"Chat with us",stat_languages:"Languages spoken",stat_expat:"Expat-focused",stat_personal:"Personal, on-site support",
-insight_badge:"Andalusia 2026 Tax Update",insight_title:"Maximize your <em>returns</em>",
-d1t:"Sports and Health",d1d:"Recover <b>15% of gym fees</b> and sports memberships. Maximize your health and your savings.",
-d2t:"Pet Healthcare",d2d:"Claim <b>15% of veterinary expenses</b> for preventive care and check-ups for your pets.",
-d3t:"Renting",d3d:"<b>15% deduction</b> on rent for residents under 35 or over 65 years old.",
-d4t:"Education",d4d:"Deductions for <b>language classes and textbooks</b> to support your family's growth.",
-services_label:"What we do",services_heading:"Everything you need. <em>Nothing you don't.</em>",
-s1t:"Taxation and Invoicing",s1d:"Personalized tax management with no technical jargon.",s1a:"Annual Income Tax filings",s1b:"Autónomo management and registration",s1c:"Professional Invoicing setup and monthly support",
-s2t:"Residency and NIE",s2d:"We accompany you to your appointments — every step of the way.",s2a:"NIE for non-EU nationals",s2b:"NIE for EU citizens",s2c:"TIE fingerprinting appointments",
-s3t:"Bureaucracy",s3a:"Rental Deposit management",s3b:"Digital Notification tracking",s3c:"Banking recommendations and setup",
-s4t:"Digital and Kit Digital",s4d:"We bridge the digital gap in Spain for you.",s4a:"<b>Kit Digital for Autónomos:</b> Complete grant management",s4b:"Digital Certificate installation and setup",s4c:"Spanish Healthcare (SIP) card registration",
-nomad_badge:"Digital Nomad Visa · Spain",nomad_title:"Live &amp; work in Spain. <span>Legally.</span>",
-nomad_i1:"Spain's Digital Nomad Visa opens the door to a new way of living. Our advisory team guides you through every requirement, so you can focus on the move.",
-nomad_i2:"We handle the process with you from start to finish, <strong>whether you apply from your home country or already from within Spain.</strong>",
-n1t:"Who qualifies",n1d:"Remote workers employed under a foreign contract or W-2, freelancers with international clients, and self-employed professionals earning above Spain's income threshold.",
-n2t:"Document preparation",n2d:"We guide you through every required document: contracts, apostilles, criminal records, health insurance and more.",
-n3t:"Consulate or in-country",n3d:"Apply from your home consulate before arriving, or switch status from inside Spain. We support both routes.",
-n4t:"Beckham Law tax benefit",n4d:"Pay a flat 24% income tax rate instead of up to 47% for the first 6 years. We handle the application for you.",
-n5t:"Non-Lucrative Visa (NLV)",n5d:"Not working remotely but want to live in Spain on passive income or savings? We assess your eligibility and manage the full application.",
-n6t:"Renewal support",n6d:"We track your renewal deadlines and handle the entire process proactively, so you never have to worry about lapsing status.",
-cta_t:"Check if you are eligible",cta_d:"Book a free 30-minute call and find out if the Digital Nomad Visa is the right path for you.",cta_b1:"Free eligibility check",cta_b2:"Ask us on WhatsApp",
-note:"<strong>Applying from abroad?</strong> We work with you remotely and coordinate directly with your local Spanish consulate. No need to be in Spain to get started.",
-footer_tagline:"Simplifying Spanish bureaucracy for you.",
-c_title:"Privacy Preferences",c_desc:"We use cookies to ensure you get the best experience on our website. Some are essential and cannot be disabled. You may choose which optional cookies to accept.",c_ess:"Essential Cookies",c_always:"Always Active",c_ana:"Analytics Cookies",c_mkt:"Marketing Cookies",c_acc:"Accept All",c_rej:"Reject All",c_cus:"Customize",c_save:"Save choices"},
-es:{nav_expertise:"Servicios",nav_nomad:"Visa Nómada",nav_contact:"Contacto",
-hero_title:"Te acompañamos <br><em>en cada paso.</em>",hero_subtitle:"Asesoramiento directo y personal para expatriados en España. Experiencia profesional y apoyo presencial para tu tranquilidad.",
-btn_consultation:"Consulta Gratuita",btn_whatsapp:"Chatea con nosotros",stat_languages:"Idiomas hablados",stat_expat:"Enfocados en expats",stat_personal:"Apoyo personal y presencial",
-insight_badge:"Actualización Fiscal Andalucía 2026",insight_title:"Maximiza tus <em>devoluciones</em>",
-d1t:"Deporte y Salud",d1d:"Recupera <b>el 15% de las cuotas del gimnasio</b> y membresías deportivas.",
-d2t:"Salud de Mascotas",d2d:"Deducción del <b>15% de gastos veterinarios</b> para cuidados preventivos.",
-d3t:"Alquiler",d3d:"<b>15% de deducción</b> en alquiler para residentes menores de 35 o mayores de 65 años.",
-d4t:"Educación",d4d:"Deducciones para <b>clases de idiomas y libros de texto</b>.",
-services_label:"Lo que hacemos",services_heading:"Todo lo que necesitas. <em>Nada más.</em>",
-s1t:"Fiscalidad y Facturación",s1d:"Gestión fiscal personalizada sin tecnicismos.",s1a:"Declaraciones anuales de Renta",s1b:"Gestión y registro de Autónomos",s1c:"Facturación Profesional y soporte mensual",
-s2t:"Residencia y NIE",s2d:"Te acompañamos a tus citas en cada paso.",s2a:"NIE para ciudadanos no-UE",s2b:"NIE para ciudadanos UE",s2c:"Citas de huellas para TIE",
-s3t:"Burocracia",s3a:"Gestión del Depósito de Alquiler",s3b:"Seguimiento de Notificaciones Digitales",s3c:"Recomendaciones bancarias",
-s4t:"Digital y Kit Digital",s4d:"Cerramos la brecha digital en España por ti.",s4a:"<b>Kit Digital para Autónomos:</b> Gestión completa de subvenciones",s4b:"Instalación de Certificado Digital",s4c:"Registro de Tarjeta Sanitaria (SIP)",
-nomad_badge:"Visa Nómada Digital · España",nomad_title:"Vive y trabaja en España. <span>Legalmente.</span>",
-nomad_i1:"La Visa de Nómada Digital abre la puerta a una nueva forma de vivir. Nuestro equipo te guía en cada requisito para que tú te centres en el traslado.",
-nomad_i2:"Gestionamos el proceso contigo de principio a fin, <strong>tanto si solicitas desde tu país como si ya estás en España.</strong>",
-n1t:"¿Quién cumple los requisitos?",n1d:"Trabajadores en remoto con contrato extranjero, freelancers con clientes internacionales y autónomos con ingresos por encima del umbral requerido.",
-n2t:"Preparación de documentos",n2d:"Te guiamos en cada documento: contratos, apostillas, antecedentes penales, seguro médico y más.",
-n3t:"Consulado o en España",n3d:"Solicítala desde tu consulado antes de llegar, o cambia tu estatus estando ya en España.",
-n4t:"Ventaja fiscal Ley Beckham",n4d:"Paga un tipo fijo del 24% en lugar de hasta el 47% durante los primeros 6 años.",
-n5t:"Visa No Lucrativa (NLV)",n5d:"¿No trabajas en remoto pero quieres vivir en España? La NLV puede ser tu vía. Evaluamos tu elegibilidad.",
-n6t:"Apoyo en renovaciones",n6d:"Hacemos seguimiento de tus plazos y gestionamos todo proactivamente.",
-cta_t:"Comprueba si cumples los requisitos",cta_d:"Reserva una llamada gratuita de 30 minutos y descubre si la Visa de Nómada Digital es para ti.",cta_b1:"Verificación gratuita",cta_b2:"Pregúntanos por WhatsApp",
-note:"<strong>¿Solicitando desde el extranjero?</strong> Trabajamos contigo a distancia y coordinamos con tu consulado español local.",
-footer_tagline:"Simplificando la burocracia española para ti.",
-c_title:"Preferencias de Privacidad",c_desc:"Usamos cookies para garantizarte la mejor experiencia. Algunas son esenciales y no pueden desactivarse. Puedes elegir las opcionales.",c_ess:"Cookies Esenciales",c_always:"Siempre Activas",c_ana:"Cookies Analíticas",c_mkt:"Cookies de Marketing",c_acc:"Aceptar Todo",c_rej:"Rechazar Todo",c_cus:"Personalizar",c_save:"Guardar elección"},
-de:{nav_expertise:"Expertise",nav_nomad:"Nomaden-Visum",nav_contact:"Kontakt",
-hero_title:"Wir begleiten Sie <br><em>dabei.</em>",hero_subtitle:"Direkte und persönliche Beratung für Expats in Spanien. Professionelle Expertise und Vor-Ort-Unterstützung.",
-btn_consultation:"Kostenlose Beratung",btn_whatsapp:"Chatten Sie mit uns",stat_languages:"Gesprochene Sprachen",stat_expat:"Expat-fokussiert",stat_personal:"Persönliche Vor-Ort-Betreuung",
-insight_badge:"Andalusien 2026 Steuerupdate",insight_title:"Maximieren Sie Ihre <em>Rückerstattungen</em>",
-d1t:"Sport und Gesundheit",d1d:"<b>15% der Fitnessstudio-Gebühren</b> zurückerhalten.",
-d2t:"Tiergesundheit",d2d:"<b>15% der Tierarztkosten</b> absetzen.",
-d3t:"Mieten",d3d:"<b>15% Abzug</b> auf Miete für unter 35 oder über 65 Jahre.",
-d4t:"Bildung",d4d:"Abzüge für <b>Sprachkurse und Lehrbücher</b>.",
-services_label:"Was wir tun",services_heading:"Alles, was Sie brauchen. <em>Nichts mehr.</em>",
-s1t:"Besteuerung und Rechnungsstellung",s1d:"Personalisierte Steuerverwaltung ohne Fachjargon.",s1a:"Jährliche Einkommensteuererklärungen",s1b:"Freiberufler-Management",s1c:"Professionelle Rechnungsstellung",
-s2t:"Aufenthalt und NIE",s2d:"Wir begleiten Sie zu Ihren Terminen.",s2a:"NIE für Nicht-EU-Bürger",s2b:"NIE für EU-Bürger",s2c:"TIE Fingerabdruck-Termine",
-s3t:"Bürokratie",s3a:"Mietkaution",s3b:"Digitale Benachrichtigungen",s3c:"Bankempfehlungen",
-s4t:"Digital und Kit Digital",s4d:"Wir überbrücken die digitale Lücke in Spanien.",s4a:"<b>Kit Digital:</b> Komplette Fördermittelverwaltung",s4b:"Digitales Zertifikat",s4c:"Gesundheitskarte (SIP)",
-nomad_badge:"Digitales Nomaden-Visum · Spanien",nomad_title:"Leben &amp; Arbeiten in Spanien. <span>Legal.</span>",
-nomad_i1:"Das Spanische Nomaden-Visum öffnet die Tür zu einer neuen Lebensweise. Unser Team führt Sie durch alle Anforderungen.",
-nomad_i2:"Wir begleiten Sie von Anfang bis Ende, <strong>ob vom Heimatkonsulat oder aus Spanien heraus.</strong>",
-n1t:"Wer qualifiziert sich",n1d:"Remote-Arbeitnehmer, Freiberufler mit internationalen Kunden und Selbstständige über Spaniens Einkommensschwelle.",
-n2t:"Dokumentenvorbereitung",n2d:"Verträge, Apostillen, Führungszeugnisse, Krankenversicherung und mehr.",
-n3t:"Konsulat oder in Spanien",n3d:"Beantragen Sie vom Heimatkonsulat oder wechseln Sie den Status aus Spanien heraus.",
-n4t:"Beckham-Gesetz",n4d:"24% Pauschalsteuer statt bis zu 47% für die ersten 6 Jahre.",
-n5t:"Nicht-Erwerbs-Visum (NLV)",n5d:"Von passivem Einkommen in Spanien leben? Wir prüfen Ihre Berechtigung.",
-n6t:"Verlängerungsunterstützung",n6d:"Wir verfolgen Ihre Verlängerungsfristen proaktiv.",
-cta_t:"Prüfen Sie Ihre Berechtigung",cta_d:"Buchen Sie ein kostenloses 30-minütiges Gespräch.",cta_b1:"Kostenlose Prüfung",cta_b2:"Per WhatsApp fragen",
-note:"<strong>Antrag aus dem Ausland?</strong> Wir arbeiten remote und koordinieren mit Ihrem spanischen Konsulat.",
-footer_tagline:"Spanische Bürokratie vereinfacht.",
-c_title:"Datenschutzeinstellungen",c_desc:"Wir verwenden Cookies. Einige sind essenziell, andere optional.",c_ess:"Essentielle Cookies",c_always:"Immer aktiv",c_ana:"Analytics Cookies",c_mkt:"Marketing Cookies",c_acc:"Alle akzeptieren",c_rej:"Alle ablehnen",c_cus:"Anpassen",c_save:"Auswahl speichern"},
-it:{nav_expertise:"Servizi",nav_nomad:"Visto Nomade",nav_contact:"Contatto",
-hero_title:"Ti accompagniamo <br><em>in ogni passo.</em>",hero_subtitle:"Consulenza diretta e personale per espatriati in Spagna. Competenza professionale e supporto in loco.",
-btn_consultation:"Consultazione Gratuita",btn_whatsapp:"Chatta con noi",stat_languages:"Lingue parlate",stat_expat:"Focalizzati sugli expat",stat_personal:"Supporto personale in loco",
-insight_badge:"Aggiornamento Fiscale Andalusia 2026",insight_title:"Massimizza i tuoi <em>rimborsi</em>",
-d1t:"Sport e Salute",d1d:"Recupera il <b>15% delle quote della palestra</b>.",
-d2t:"Salute degli Animali",d2d:"Deduzione del <b>15% delle spese veterinarie</b>.",
-d3t:"Affitto",d3d:"<b>15% di deduzione</b> sull'affitto per under 35 o over 65.",
-d4t:"Educazione",d4d:"Deduzioni per <b>lezioni di lingua e libri di testo</b>.",
-services_label:"Cosa facciamo",services_heading:"Tutto quello che ti serve. <em>Niente di più.</em>",
-s1t:"Tassazione e Fatturazione",s1d:"Gestione fiscale personalizzata senza gergo tecnico.",s1a:"Dichiarazioni annuali dei redditi",s1b:"Gestione lavoratori autonomi",s1c:"Fatturazione professionale",
-s2t:"Residenza e NIE",s2d:"Ti accompagniamo agli appuntamenti.",s2a:"NIE per non-UE",s2b:"NIE per UE",s2c:"Appuntamenti TIE",
-s3t:"Burocrazia",s3a:"Deposito cauzionale",s3b:"Notifiche digitali",s3c:"Raccomandazioni bancarie",
-s4t:"Digitale e Kit Digital",s4d:"Colmiamo il divario digitale in Spagna.",s4a:"<b>Kit Digital:</b> Gestione completa sovvenzioni",s4b:"Certificato Digitale",s4c:"Tessera Sanitaria (SIP)",
-nomad_badge:"Visto Nomade Digitale · Spagna",nomad_title:"Vivi e lavora in Spagna. <span>Legalmente.</span>",
-nomad_i1:"Il Visto Nomade spagnolo apre la porta a un nuovo modo di vivere.",
-nomad_i2:"Gestiamo il processo con te dall'inizio alla fine, <strong>dall'estero o già dall'interno della Spagna.</strong>",
-n1t:"Chi può accedervi",n1d:"Lavoratori da remoto, freelance con clienti internazionali e liberi professionisti.",
-n2t:"Preparazione documenti",n2d:"Contratti, apostille, casellario, assicurazione sanitaria e altro.",
-n3t:"Consolato o dall'interno",n3d:"Dal consolato o cambiando status dall'interno della Spagna.",
-n4t:"Legge Beckham",n4d:"24% fisso invece di fino al 47% per i primi 6 anni.",
-n5t:"Visto Non Lucrativo (NLV)",n5d:"Vuoi vivere in Spagna con reddito passivo? Valutiamo la tua idoneità.",
-n6t:"Supporto al rinnovo",n6d:"Monitoriamo le scadenze e gestiamo tutto proattivamente.",
-cta_t:"Verifica la tua idoneità",cta_d:"Prenota una chiamata gratuita di 30 minuti.",cta_b1:"Verifica gratuita",cta_b2:"Chiedici su WhatsApp",
-note:"<strong>Domanda dall'estero?</strong> Lavoriamo da remoto e coordiniamo con il tuo consolato spagnolo.",
-footer_tagline:"Semplifichiamo la burocrazia spagnola per te.",
-c_title:"Preferenze Privacy",c_desc:"Usiamo cookie per garantirti la migliore esperienza. Alcuni sono essenziali, altri opzionali.",c_ess:"Cookie Essenziali",c_always:"Sempre Attivi",c_ana:"Cookie Analitici",c_mkt:"Cookie Marketing",c_acc:"Accetta Tutto",c_rej:"Rifiuta Tutto",c_cus:"Personalizza",c_save:"Salva scelte"},
-fr:{nav_expertise:"Expertise",nav_nomad:"Visa Nomade",nav_contact:"Contact",
-hero_title:"Nous vous accompagnons <br><em>pas à pas.</em>",hero_subtitle:"Conseil direct et personnalisé pour les expatriés en Espagne. Expertise professionnelle et soutien sur place.",
-btn_consultation:"Consultation Gratuite",btn_whatsapp:"Discutez avec nous",stat_languages:"Langues parlées",stat_expat:"Axé sur les expats",stat_personal:"Soutien personnel sur place",
-insight_badge:"Mise à jour fiscale Andalousie 2026",insight_title:"Maximisez vos <em>remboursements</em>",
-d1t:"Sport et Santé",d1d:"Récupérez <b>15% des frais de salle de sport</b>.",
-d2t:"Santé Animale",d2d:"<b>15% des frais vétérinaires</b> déductibles.",
-d3t:"Location",d3d:"<b>15% de déduction</b> sur le loyer pour moins de 35 ou plus de 65 ans.",
-d4t:"Éducation",d4d:"Déductions pour <b>cours de langues et manuels</b>.",
-services_label:"Ce que nous faisons",services_heading:"Tout ce qu'il vous faut. <em>Rien de plus.</em>",
-s1t:"Fiscalité et Facturation",s1d:"Gestion fiscale personnalisée sans jargon.",s1a:"Déclarations annuelles",s1b:"Gestion indépendants",s1c:"Facturation professionnelle",
-s2t:"Résidence et NIE",s2d:"Nous vous accompagnons à chaque étape.",s2a:"NIE non-UE",s2b:"NIE UE",s2c:"Rendez-vous TIE",
-s3t:"Bureaucratie",s3a:"Dépôt de garantie",s3b:"Notifications numériques",s3c:"Recommandations bancaires",
-s4t:"Numérique et Kit Digital",s4d:"Nous comblons le fossé numérique en Espagne.",s4a:"<b>Kit Digital:</b> Gestion complète subventions",s4b:"Certificat Numérique",s4c:"Carte Santé (SIP)",
-nomad_badge:"Visa Nomade Numérique · Espagne",nomad_title:"Vivre &amp; travailler en Espagne. <span>Légalement.</span>",
-nomad_i1:"Le Visa Nomade Numérique espagnol ouvre les portes d'une nouvelle façon de vivre.",
-nomad_i2:"Nous gérons le processus du début à la fin, <strong>depuis votre pays ou déjà depuis l'Espagne.</strong>",
-n1t:"Qui est éligible",n1d:"Télétravailleurs, freelances avec clients internationaux et indépendants au-dessus du seuil espagnol.",
-n2t:"Préparation documents",n2d:"Contrats, apostilles, casier judiciaire, assurance maladie et plus.",
-n3t:"Consulat ou en Espagne",n3d:"Demandez depuis le consulat ou changez de statut depuis l'Espagne.",
-n4t:"Loi Beckham",n4d:"24% forfaitaire au lieu de jusqu'à 47% pour les 6 premières années.",
-n5t:"Visa Non Lucratif (NLV)",n5d:"Vivre en Espagne sur revenus passifs? Nous évaluons votre éligibilité.",
-n6t:"Soutien renouvellement",n6d:"Nous suivons vos délais et gérons tout proactivement.",
-cta_t:"Vérifiez votre éligibilité",cta_d:"Réservez un appel gratuit de 30 minutes.",cta_b1:"Vérification gratuite",cta_b2:"Demandez sur WhatsApp",
-note:"<strong>Demande depuis l'étranger?</strong> Nous travaillons à distance et coordonnons avec votre consulat local.",
-footer_tagline:"Simplifier la bureaucratie espagnole pour vous.",
-c_title:"Préférences Confidentialité",c_desc:"Nous utilisons des cookies. Certains sont essentiels, d'autres optionnels.",c_ess:"Cookies Essentiels",c_always:"Toujours Actifs",c_ana:"Cookies Analytiques",c_mkt:"Cookies Marketing",c_acc:"Accepter Tout",c_rej:"Refuser Tout",c_cus:"Personnaliser",c_save:"Enregistrer"}
-};
-const order=['en','es','de','it','fr'],rots=document.querySelectorAll('.rot span');let ri=0;
-setInterval(()=>{rots.forEach(m=>m.classList.remove('active'));ri=(ri+1)%5;rots.forEach(m=>{if(m.dataset.lang===order[ri])m.classList.add('active')})},3800);
-let curLang='en';
-function setLang(l){curLang=l;
-document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
-document.querySelectorAll('[data-translate]').forEach(el=>{const v=T[l][el.dataset.translate];if(v)el.innerHTML=v});
-try{localStorage.setItem('preferred_language',l)}catch(e){}
-document.documentElement.lang=l}
-document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
-let sv=null;try{sv=localStorage.getItem('preferred_language')}catch(e){}
-const br=navigator.language.substring(0,2),df=sv||(['es','de','it','fr'].includes(br)?br:'en');
-if(df!=='en')setLang(df);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');io.unobserve(e.target)}}),{threshold:.08});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-/* cookies */
-let customOpen=false;
-function customCookies(){const p=document.getElementById('cookie-panel'),b=document.getElementById('c-custom');
-if(!customOpen){p.style.display='block';b.textContent=T[curLang].c_save;customOpen=true}else saveCookies('custom')}
-function saveCookies(t){const c={essential:true,analytics:t==='all'||(t==='custom'&&document.getElementById('analytics-cb').checked),marketing:t==='all'||(t==='custom'&&document.getElementById('marketing-cb').checked),timestamp:new Date().toISOString(),version:'1.0'};
-try{localStorage.setItem('cresvance_consent',JSON.stringify(c))}catch(e){}
-document.getElementById('cookie-banner').style.display='none'}
-let seen=null;try{seen=localStorage.getItem('cresvance_consent')}catch(e){}
-if(!seen)setTimeout(()=>document.getElementById('cookie-banner').style.display='block',1200);
-</script>
+    let currentLang = 'en';
+    let activeFilter = 'all';
+    let reviewsExpanded = false;
+
+    // -----------------------------------------------------------------------
+    // 2. DYNAMIC 15-COUNTRY GLOBAL CLIENT FOOTPRINT
+    // -----------------------------------------------------------------------
+    const globalCountries = [
+      { name: "UNITED STATES", iso: "US", scope: "Cross-Border Tax, DNV & People Advisory" },
+      { name: "GERMANY", iso: "DE", scope: "IRPF Optimization & Executive Relocation" },
+      { name: "NORWAY", iso: "NO", scope: "Nordic-Spain Tax & Residency Advisory" },
+      { name: "LITHUANIA", iso: "LT", scope: "EU Mobility, Autónomo & Accounting" },
+      { name: "ITALY", iso: "IT", scope: "NIE Registration, IRPF & People Advisory" },
+      { name: "UNITED KINGDOM", iso: "GB", scope: "Post-Brexit Immigration, DNV & Tax" },
+      { name: "SPAIN", iso: "ES", scope: "Local Business Consulting, IRPF & Accounting" },
+      { name: "POLAND", iso: "PL", scope: "EU Residency, Freelance Tax & Compliance" },
+      { name: "PALESTINE", iso: "PS", scope: "Full-Cycle TIE Management & Relocation" },
+      { name: "ARGENTINA", iso: "AR", scope: "Immigration, DNV & Business Advisory" },
+      { name: "SERBIA", iso: "RS", scope: "Digital Nomad Visa & Full-Cycle TIE" },
+      { name: "THAILAND", iso: "TH", scope: "International Mobility & Tax Structuring" },
+      { name: "CANADA", iso: "CA", scope: "Digital Nomad Visa, TIE & Beckham Law" },
+      { name: "PUERTO RICO", iso: "PR", scope: "Cross-Border Mobility & Executive Advisory" },
+      { name: "ROMANIA", iso: "RO", scope: "EU Registration, Autónomo & Tax Compliance" }
+    ];
+
+    let activeCountryIdx = 0;
+    let countryTimer = null;
+
+    function setSpotlightCountry(idx) {
+      activeCountryIdx = idx;
+      const c = globalCountries[idx];
+      const nameEl = document.getElementById('spotlight-name');
+      const isoEl = document.getElementById('spotlight-iso');
+      const scopeEl = document.getElementById('spotlight-scope');
+      const counterEl = document.getElementById('country-counter');
+
+      nameEl.style.opacity = '0.2';
+      setTimeout(() => {
+        nameEl.textContent = c.name;
+        isoEl.textContent = c.iso;
+        scopeEl.textContent = c.scope;
+        counterEl.textContent = `${String(idx + 1).padStart(2, '0')} · 15`;
+        nameEl.style.opacity = '1';
+      }, 120);
+
+      document.querySelectorAll('.country-chip').forEach((btn, i) => {
+        const isAct = i === idx;
+        btn.classList.toggle('text-vBlack', isAct);
+        btn.classList.toggle('underline', isAct);
+        btn.classList.toggle('text-vMuted', !isAct);
+      });
+    }
+
+    function initGlobalFootprint() {
+      const indexEl = document.getElementById('countries-index');
+      const marqueeEl = document.getElementById('countries-marquee');
+
+      indexEl.innerHTML = globalCountries.map((c, i) => `
+        <button type="button" data-country="${i}"
+                class="country-chip ${i === 0 ? 'text-vBlack underline' : 'text-vMuted'} hover:text-vBlack underline-offset-4 transition-colors">
+          ${c.name}
+        </button>
+      `).join('');
+
+      marqueeEl.innerHTML = [...globalCountries, ...globalCountries].map((c, i) => `
+        <button type="button" data-country="${i % globalCountries.length}"
+                class="mx-5 text-xs font-extrabold uppercase tracking-[0.12em] text-vWhite hover:opacity-60 transition-opacity whitespace-nowrap">
+          <span class="text-white/45 mr-2 font-mono">${c.iso}</span>${c.name}
+          <span class="text-white/30 ml-5">·</span>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('[data-country]').forEach(btn => {
+        const idx = parseInt(btn.dataset.country, 10);
+        btn.addEventListener('mouseenter', () => {
+          clearInterval(countryTimer);
+          setSpotlightCountry(idx);
+        });
+        btn.addEventListener('click', () => {
+          clearInterval(countryTimer);
+          setSpotlightCountry(idx);
+        });
+      });
+
+      countryTimer = setInterval(() => {
+        setSpotlightCountry((activeCountryIdx + 1) % globalCountries.length);
+      }, 3200);
+    }
+    initGlobalFootprint();
+
+    // -----------------------------------------------------------------------
+    // 3. INTERACTIVE SERVICE LINE TABS
+    // -----------------------------------------------------------------------
+    function selectServiceTab(tabName) {
+      document.querySelectorAll('.srv-tab').forEach(btn => {
+        const isAct = btn.dataset.tab === tabName;
+        btn.classList.toggle('border-vBlack', isAct);
+        btn.classList.toggle('text-vBlack', isAct);
+        btn.classList.toggle('border-transparent', !isAct);
+        btn.classList.toggle('text-vMuted', !isAct);
+      });
+
+      document.querySelectorAll('.srv-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `panel-${tabName}`);
+      });
+    }
+
+    document.querySelectorAll('.srv-tab').forEach(btn => {
+      btn.addEventListener('click', () => selectServiceTab(btn.dataset.tab));
+    });
+
+    // -----------------------------------------------------------------------
+    // 4. BECKHAM LAW VS. STANDARD IRPF ESTIMATOR (€40,000 - €300,000)
+    // -----------------------------------------------------------------------
+    function calcIRPF(income) {
+      const brackets = [
+        { limit: 12450, rate: 0.19 },
+        { limit: 20200, rate: 0.24 },
+        { limit: 35200, rate: 0.30 },
+        { limit: 60000, rate: 0.37 },
+        { limit: 300000, rate: 0.45 },
+        { limit: Infinity, rate: 0.47 }
+      ];
+      let tax = 0, prev = 0;
+      for (const b of brackets) {
+        if (income > prev) {
+          tax += (Math.min(income, b.limit) - prev) * b.rate;
+          prev = b.limit;
+        }
+      }
+      return Math.round(tax);
+    }
+
+    function updateCalculator() {
+      const income = parseInt(document.getElementById('income-slider').value, 10);
+      const stdTax = calcIRPF(income);
+      const beckhamTax = Math.round(income * 0.24);
+      const annualSave = Math.max(0, stdTax - beckhamTax);
+      const sixYearSave = annualSave * 6;
+      const fmt = n => '€' + n.toLocaleString('en-US');
+
+      document.getElementById('income-display').textContent = fmt(income);
+      document.getElementById('std-tax-val').textContent = `${fmt(stdTax)} PER YEAR`;
+      document.getElementById('beckham-tax-val').textContent = `${fmt(beckhamTax)} PER YEAR`;
+      document.getElementById('annual-savings-val').textContent = fmt(annualSave);
+      document.getElementById('six-year-savings-val').textContent = fmt(sixYearSave);
+
+      const maxVal = Math.max(stdTax, beckhamTax, 1);
+      document.getElementById('std-tax-bar').style.width = `${Math.round((stdTax / maxVal) * 100)}%`;
+      document.getElementById('beckham-tax-bar').style.width = `${Math.round((beckhamTax / maxVal) * 100)}%`;
+    }
+    document.getElementById('income-slider').addEventListener('input', updateCalculator);
+    updateCalculator();
+
+    // -----------------------------------------------------------------------
+    // 5. ORGANIZED & COMPACT REVIEWS (10 EXACT REVIEWS, 3 DEFAULT + TOGGLE)
+    // -----------------------------------------------------------------------
+    const reviewsData = [
+      {
+        initials: "AM", author: "Aurora Martinozzi", meta: "ES · Apr 2026", category: "taxation",
+        title: "Cresvance’s services for tax refund",
+        body: "I only needed to provide my payslips, and the whole process went very smoothly. I received my tax refund in less than two weeks! I highly recommend them if you need help with Spanish bureaucracy!"
+      },
+      {
+        initials: "MB", author: "Max Bramlage", meta: "DE · Sep 2026", category: "taxation",
+        title: "Full service from A to Z",
+        body: "Being an expat in Spain with a clear language barrier, it feels close to impossible to do on your own. Thankfully, I did not have to worry about this due to the amazing service provided by Pool. He really went the extra mile in giving me explanations about tax law and finding discrepancies in my latest managed tax declaration to show where I can get more money still."
+      },
+      {
+        initials: "JL", author: "Josefina Leanes", meta: "ES · Apr 2026", category: "taxation",
+        title: "Declaración de impuestos",
+        body: "Excelente servicio. Me ayudaron con mi declaración de impuestos de manera rápida y muy profesional. Tenía varias dudas sobre deducciones y Dylan me explicó todo con mucha claridad. Sin duda, volveré el próximo año. ¡Muy recomendados!"
+      },
+      {
+        initials: "GS", author: "G S", meta: "CA · May 2026", category: "immigration",
+        title: "TIE biometric appointment",
+        body: "He accompanied us to our TIE biometrics and explained to the police authorities that as digital nomad visa holders, we don’t need the padrón. If he was not there, we would have been turned away."
+      },
+      {
+        initials: "G", author: "gaorre", meta: "US · Jun 2026", category: "relocation",
+        title: "Cresvance for our move to Spain",
+        body: "Pool especially was extremely helpful from the start, even while we were still in the States. He guided us through the process, helped set up appointments, and even attended the TIE appointments with us, which made everything a lot less stressful. Pricing was fair for the level of support we received."
+      },
+      {
+        initials: "RK", author: "Renato Kral", meta: "ES · Jul 2026", category: "relocation",
+        title: "Recommending Pool Trejo",
+        body: "Pool Trejo was so friendly to meet me in-person, and went with me to the relevant office to request the digital certificate while doing all the talking in Spanish for me. He got me a tax return from not only one, but 2 years backwards."
+      },
+      {
+        initials: "MA", author: "Maria A", meta: "ES · Apr 2026", category: "relocation",
+        title: "They are the absolute best",
+        body: "I have used them for several different bureaucratic procedures and they have been great. They are very up to date with all the changes with the Spanish authorities — very knowledgeable and communicative."
+      },
+      {
+        initials: "LV", author: "Lidia Valenti", meta: "ES · Apr 2026", category: "immigration",
+        title: "Molto attenti",
+        body: "Ho contattato i loro servizi per ottenere il NIE. Pool è molto attento, gentile e ottiene molto velocemente gli appuntamenti."
+      },
+      {
+        initials: "SB", author: "Sandra Bravo", meta: "ES · Apr 2026", category: "relocation",
+        title: "Servicio profesional y excelente",
+        body: "Destaco la paciencia de Pool para asesorarme en detalle y la responsabilidad en los plazos de presentación."
+      },
+      {
+        initials: "KE", author: "Kim Eppler", meta: "DE · Nov 2026", category: "relocation",
+        title: "Everything really good and easy",
+        body: "Everything really good and easy, would recommend :)"
+      }
+    ];
+
+    function renderReviews() {
+      const filtered = activeFilter === 'all' ? reviewsData : reviewsData.filter(r => r.category === activeFilter);
+      const visible = (activeFilter === 'all' && !reviewsExpanded) ? filtered.slice(0, 3) : filtered;
+      const grid = document.getElementById('reviews-grid');
+
+      grid.innerHTML = visible.map(r => `
+        <article class="border-t border-vBlack pt-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[11px] tracking-[0.18em] text-vBlack">★★★★★</span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.08em] text-vMuted">${r.category}</span>
+            </div>
+            <h3 class="font-extrabold uppercase text-sm tracking-[0.01em] text-vBlack mb-3">${r.title}</h3>
+            <p class="text-sm text-vMuted leading-relaxed">${r.body}</p>
+          </div>
+          <div class="mt-6 flex items-center gap-3">
+            <span class="w-8 h-8 bg-vBlack text-vWhite font-mono text-[11px] font-bold flex items-center justify-center shrink-0">${r.initials}</span>
+            <div>
+              <div class="text-xs font-extrabold uppercase text-vBlack">${r.author}</div>
+              <div class="text-[10px] font-bold uppercase tracking-[0.06em] text-vMuted">${r.meta}</div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      const toggleWrap = document.getElementById('reviews-toggle-wrap');
+      const toggleBtn = document.getElementById('reviews-toggle-btn');
+      const dict = T[currentLang] || T.en;
+
+      if (activeFilter !== 'all' || filtered.length <= 3) {
+        toggleWrap.classList.add('hidden');
+      } else {
+        toggleWrap.classList.remove('hidden');
+        toggleBtn.textContent = reviewsExpanded ? dict.btn_collapse : dict.btn_show_more;
+      }
+    }
+
+    document.querySelectorAll('.rev-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        reviewsExpanded = false;
+        document.querySelectorAll('.rev-filter').forEach(b => {
+          b.classList.remove('active', 'text-vBlack');
+          b.classList.add('text-vMuted');
+        });
+        btn.classList.remove('text-vMuted');
+        btn.classList.add('active', 'text-vBlack');
+        renderReviews();
+      });
+    });
+
+    document.getElementById('reviews-toggle-btn').addEventListener('click', () => {
+      reviewsExpanded = !reviewsExpanded;
+      renderReviews();
+    });
+
+    // -----------------------------------------------------------------------
+    // 6. 5-LANGUAGE ENGINE, DYNAMIC CE. LOGO ON SCROLL, MOBILE & COOKIES
+    // -----------------------------------------------------------------------
+    // Hero title: wrap words so the footer-style animation can run (replays on every language change)
+    function animateHeroTitle() {
+      const h = document.querySelector('h1[data-translate="hero_title"]');
+      if (!h) return;
+      h.classList.remove('in-view');
+      let i = 0;
+      h.innerHTML = h.innerHTML.split(/<br\s*\/?>/i).map(line =>
+        line.trim().split(/\s+/).map(w => {
+          const dot = /\.$/.test(w);
+          const txt = dot ? w.slice(0, -1) : w;
+          const cls = i === 0 ? ' class="ft-shimmer"' : '';
+          return `<span class="ft-word"><span${cls} style="--i:${i++}">${txt}${dot ? '<span class="ft-dot">.</span>' : ''}</span></span>`;
+        }).join('')
+      ).join('<br>');
+      h.classList.add('hero-anim');
+      void h.offsetWidth;
+      requestAnimationFrame(() => requestAnimationFrame(() => h.classList.add('in-view')));
+    }
+
+    function setLang(lang) {
+      if (!T[lang]) return;
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const isAct = btn.dataset.lang === lang;
+        btn.classList.toggle('text-vWhite', isAct);
+        btn.classList.toggle('border-b', isAct);
+        btn.classList.toggle('border-vWhite', isAct);
+        btn.classList.toggle('text-white/45', !isAct);
+      });
+
+      document.querySelectorAll('[data-translate]').forEach(el => {
+        const key = el.dataset.translate;
+        if (T[lang][key]) el.innerHTML = T[lang][key];
+      });
+      animateHeroTitle();
+
+      renderReviews();
+      try { localStorage.setItem('preferred_language', lang); } catch (e) {}
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => setLang(btn.dataset.lang));
+    });
+
+    let savedLang = null;
+    try { savedLang = localStorage.getItem('preferred_language'); } catch (e) {}
+    const browserLang = (navigator.language || 'en').substring(0, 2);
+    setLang(savedLang || (['es', 'de', 'it', 'fr'].includes(browserLang) ? browserLang : 'en'));
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Footer tagline: replay animation whenever it enters the viewport
+    const ftTagline = document.querySelector('.footer-tagline');
+    if (ftTagline) {
+      new IntersectionObserver(es => es.forEach(e => ftTagline.classList.toggle('in-view', e.isIntersecting)), { threshold: 0.45 }).observe(ftTagline);
+    }
+
+    // Mobile Drawer
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    function closeMobileDrawer() {
+      mobileDrawer.classList.add('hidden');
+    }
+    mobileBtn.addEventListener('click', () => mobileDrawer.classList.toggle('hidden'));
+
+    // Cookie Banner
+    let customOpen = false;
+    function customCookies() {
+      const panel = document.getElementById('cookie-panel');
+      const btn = document.getElementById('c-custom');
+      if (!customOpen) {
+        panel.classList.remove('hidden');
+        btn.textContent = T[currentLang].c_save || 'SAVE';
+        customOpen = true;
+      } else {
+        saveCookies('custom');
+      }
+    }
+    function saveCookies(type) {
+      const consent = {
+        essential: true,
+        analytics: type === 'all' || (type === 'custom' && document.getElementById('analytics-cb').checked),
+        marketing: type === 'all' || (type === 'custom' && document.getElementById('marketing-cb').checked),
+        timestamp: new Date().toISOString()
+      };
+      try { localStorage.setItem('cresvance_consent', JSON.stringify(consent)); } catch (e) {}
+      document.getElementById('cookie-banner').classList.add('hidden');
+    }
+    let hasConsent = null;
+    try { hasConsent = localStorage.getItem('cresvance_consent'); } catch (e) {}
+    if (!hasConsent) {
+      setTimeout(() => document.getElementById('cookie-banner').classList.remove('hidden'), 1200);
+    }
+  </script>
 </body>
 </html>
